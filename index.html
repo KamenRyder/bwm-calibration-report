@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="โปรแกรมช่วยสอบเทียบความปลอดภัยทางไฟฟ้าเครื่องมือแพทย์ IEC 60601-1 (Fluke ESA712) พร้อมแบบฟอร์มใบรายงาน 2 หน้า A4 ขาว-ดำสำหรับงานพิมพ์และเขียนมือ — BWM" />
+  <meta name="description" content="โปรแกรมช่วยสอบเทียบความปลอดภัยทางไฟฟ้าเครื่องมือแพทย์ IEC 60601-1 (Fluke ESA712) พร้อมแบบฟอร์มใบรายงาน 2 หน้า A4 สไตล์โมเดิร์น — BWM" />
   <title>BWM — ใบรายงานการสอบเทียบเครื่องมือแพทย์ (IEC 60601-1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -18,9 +18,9 @@
       --ink: #0f172a;
       --ink-muted: #475569;
       --ink-light: #64748b;
-      --brand: #16325b;
-      --brand-hover: #0f2547;
-      --brand-soft: #e8eef7;
+      --brand: #0f172a;
+      --brand-accent: #1e3a5f;
+      --brand-soft: #eef2f7;
       --pass: #15803d;
       --pass-bg: #dcfce7;
       --pass-border: #86efac;
@@ -42,7 +42,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
@@ -85,8 +85,8 @@
     .brand-text h1 {
       margin: 0;
       font-size: 14.5px;
-      font-weight: 800;
-      color: var(--brand);
+      font-weight: 700;
+      color: var(--ink);
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
@@ -114,7 +114,7 @@
       padding: 6px 8px;
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -126,9 +126,7 @@
     .icon-btn.danger { color: var(--fail); }
 
     /* Mode Switcher */
-    .mode-bar {
-      padding: 12px 14px 4px;
-    }
+    .mode-bar { padding: 12px 14px 4px; }
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -142,7 +140,7 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       padding: 9px 10px;
       border-radius: 9px;
@@ -155,11 +153,11 @@
     }
     .seg-btn.active {
       background: var(--surface);
-      color: var(--brand);
+      color: var(--ink);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
     }
 
-    /* Stepper Bar (Wizard mode) */
+    /* Stepper Bar */
     .stepper-wrap {
       padding: 10px 14px 4px;
       overflow-x: auto;
@@ -178,7 +176,7 @@
       border-radius: 999px;
       padding: 6px 12px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -187,9 +185,9 @@
       transition: all 0.15s;
     }
     .step-pill.active {
-      background: var(--brand);
+      background: var(--ink);
       color: #fff;
-      border-color: var(--brand);
+      border-color: var(--ink);
     }
     .step-dot {
       width: 8px;
@@ -203,7 +201,7 @@
     .step-dot.na { background: #94a3b8; }
     .step-dot.done { background: #38bdf8; }
 
-    /* Main Content Area */
+    /* Main Content */
     .content {
       padding: 10px 14px 18px;
       display: flex;
@@ -211,7 +209,6 @@
       gap: 14px;
     }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -235,23 +232,23 @@
       min-width: 0;
     }
     .sec-num {
-      background: var(--brand);
+      background: var(--ink);
       color: #fff;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
       flex-shrink: 0;
     }
     .card-title {
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 15.5px;
+      font-weight: 700;
       color: var(--ink);
       margin: 0;
       line-height: 1.25;
     }
     .card-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-light);
       font-weight: 500;
     }
@@ -262,18 +259,17 @@
       gap: 14px;
     }
 
-    /* Beginner Tip Box */
     .tip-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--brand);
+      background: #f0f6ff;
+      border: 1px solid #c7dcfa;
+      border-left: 4px solid #1e3a5f;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #1e3a5f;
       line-height: 1.5;
     }
-    .tip-box strong { color: #0f2547; }
+    .tip-box strong { color: #0f172a; }
     .tip-box.warn {
       background: var(--warn-bg);
       border-color: var(--warn-border);
@@ -290,31 +286,30 @@
     .help-toggle {
       border: 1px solid var(--border);
       background: #fff;
-      color: var(--brand);
+      color: var(--ink);
       border-radius: 999px;
       width: 28px;
       height: 28px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .help-toggle.open { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .help-toggle.open { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* Form Controls */
     .field-label {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 6px;
     }
     .field-hint {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--ink-light);
       margin-left: 4px;
@@ -326,7 +321,7 @@
     textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 16px; /* Prevents iOS Safari zoom */
+      font-size: 16px;
       color: var(--ink);
       background: #fff;
       border: 1.5px solid #cbd5e1;
@@ -336,13 +331,8 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, textarea:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(22, 50, 91, 0.12);
-    }
-    input:disabled {
-      background: #f1f5f9;
-      color: #94a3b8;
-      cursor: not-allowed;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -351,7 +341,6 @@
       .grid-2.stack-xs { grid-template-columns: 1fr; }
     }
 
-    /* Visual Symbol Choice Cards */
     .symbol-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -373,40 +362,23 @@
       font-family: inherit;
       color: var(--ink);
     }
-    .choice-card:hover { border-color: var(--brand); background: #f8fafc; }
+    .choice-card:hover { border-color: var(--ink); background: #f8fafc; }
     .choice-card.selected {
-      border-color: var(--brand);
+      border-color: var(--ink);
       background: var(--brand-soft);
-      box-shadow: 0 0 0 2px rgba(22, 50, 91, 0.16);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.14);
     }
-    .choice-card .sym-svg {
-      width: 34px;
-      height: 34px;
-      color: var(--brand);
-    }
-    .choice-card .c-title {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .choice-card .c-sub {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      line-height: 1.25;
-    }
+    .choice-card .sym-svg { width: 34px; height: 34px; color: var(--ink); }
+    .choice-card .c-title { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+    .choice-card .c-sub { font-size: 11px; color: var(--ink-muted); line-height: 1.25; }
 
-    /* Option Pills */
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
     .opt-pill {
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--ink);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       padding: 8px 12px;
       border-radius: 10px;
@@ -417,18 +389,11 @@
       transition: all 0.15s;
     }
     .opt-pill.selected {
-      border-color: var(--brand);
-      background: var(--brand);
+      border-color: var(--ink);
+      background: var(--ink);
       color: #fff;
     }
-    .opt-pill.selected-soft {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-weight: 700;
-    }
 
-    /* Check Toggle Row */
     .toggle-row {
       display: flex;
       align-items: center;
@@ -442,10 +407,10 @@
     }
     .toggle-row.active {
       background: var(--brand-soft);
-      border-color: var(--brand);
+      border-color: var(--ink);
     }
-    .toggle-row-text strong { display: block; font-size: 14px; color: var(--ink); }
-    .toggle-row-text span { display: block; font-size: 12px; color: var(--ink-muted); }
+    .toggle-row-text strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .toggle-row-text span { display: block; font-size: 11.5px; color: var(--ink-muted); }
     .toggle-box {
       width: 22px;
       height: 22px;
@@ -455,17 +420,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
       color: #fff;
       flex-shrink: 0;
     }
-    .toggle-row.active .toggle-box {
-      background: var(--brand);
-      border-color: var(--brand);
-    }
+    .toggle-row.active .toggle-box { background: var(--ink); border-color: var(--ink); }
 
-    /* Applied Part Editor Row */
     .ap-box {
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -475,33 +436,24 @@
       flex-direction: column;
       gap: 8px;
     }
-    .ap-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .ap-head { display: flex; align-items: center; gap: 8px; }
     .ap-badge {
-      background: var(--brand);
+      background: var(--ink);
       color: #fff;
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
       flex-shrink: 0;
     }
-    .ap-types {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .ap-types { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .ap-type-btn {
       border: 1.5px solid var(--border);
       background: #fff;
       border-radius: 8px;
       padding: 6px 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -509,21 +461,16 @@
       gap: 5px;
       color: var(--ink);
     }
-    .ap-type-btn.selected {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-    }
-    .ap-type-btn svg { width: 18px; height: 18px; }
+    .ap-type-btn.selected { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ap-type-btn svg { width: 17px; height: 17px; }
 
-    /* Status Badges */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3.5px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -533,7 +480,6 @@
     .badge.na { background: var(--na-bg); color: var(--na); border: 1px solid #cbd5e1; }
     .badge.pending { background: #f1f5f9; color: #64748b; border: 1px dashed #cbd5e1; }
 
-    /* Measurement Item Row */
     .meas-row {
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -543,58 +489,30 @@
       flex-direction: column;
       gap: 8px;
     }
-    .meas-row.is-na {
-      background: #f8fafc;
-      opacity: 0.72;
-    }
-    .meas-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .meas-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .meas-limit {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
+    .meas-row.is-na { background: #f8fafc; opacity: 0.72; }
+    .meas-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .meas-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .meas-limit { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
 
-    .input-unit-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .input-unit-wrap input {
-      padding-right: 48px;
-    }
+    .input-unit-wrap { position: relative; display: flex; align-items: center; }
+    .input-unit-wrap input { padding-right: 48px; }
     .input-unit {
       position: absolute;
       right: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-light);
       pointer-events: none;
     }
 
-    /* Wizard Nav Footer */
-    .wizard-nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 2px;
-    }
+    .wizard-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 2px; }
     .nav-btn {
       flex: 1;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--ink);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       padding: 11px 14px;
       border-radius: 11px;
@@ -604,19 +522,10 @@
       justify-content: center;
       gap: 6px;
     }
-    .nav-btn.primary {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-    }
+    .nav-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
     .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Summary Grid */
-    .summary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .summary-list { display: flex; flex-direction: column; gap: 7px; }
     .summary-item {
       display: flex;
       align-items: center;
@@ -625,7 +534,7 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
     }
 
@@ -653,33 +562,25 @@
       border-radius: 11px;
       padding: 12px 10px;
       font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.1s, background 0.15s;
+      transition: transform 0.1s;
     }
     .print-btn:active { transform: scale(0.98); }
-    .print-btn.secondary {
-      background: #fff;
-      color: var(--brand);
-      border: 1.8px solid var(--brand);
-    }
-    .print-btn.primary {
-      background: var(--brand);
-      color: #fff;
-      border: 1.8px solid var(--brand);
-    }
+    .print-btn.secondary { background: #fff; color: var(--ink); border: 1.8px solid var(--ink); }
+    .print-btn.primary { background: var(--ink); color: #fff; border: 1.8px solid var(--ink); }
 
     /* Preview Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       display: none;
       flex-direction: column;
     }
@@ -694,22 +595,20 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .modal-tabs {
-      display: flex;
-      gap: 6px;
-    }
+    .modal-tabs { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
     .modal-tab {
-      border: 1px solid rgba(255,255,255,0.28);
+      border: 1px solid rgba(255,255,255,0.25);
       background: transparent;
       color: #cbd5e1;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
     .modal-tab.active { background: #fff; color: #0f172a; border-color: #fff; }
+    .modal-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.2); margin: 0 3px; }
     .modal-close {
       border: none;
       background: rgba(255,255,255,0.16);
@@ -717,7 +616,7 @@
       border-radius: 8px;
       padding: 6px 12px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -731,381 +630,526 @@
     }
     .preview-scale-box {
       transform-origin: top center;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.5);
       background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
     }
 
-    /* ======================== B&W EXECUTIVE A4 PRINT SHEETS ======================== */
-    #printRoot {
-      display: none;
-    }
+    /* =========================================================================
+       MODERN EXECUTIVE A4 CERTIFICATE DESIGN (IBM PLEX SANS THAI • B&W CRISP)
+       ========================================================================= */
+    #printRoot { display: none; }
 
     .a4-sheet {
+      --doc-accent: #0f172a;
+      --doc-th-bg: #1e293b;
+      --doc-th-text: #ffffff;
+      --doc-badge-bg: #0f172a;
+      --doc-badge-text: #ffffff;
+      --doc-pill-bg: #0f172a;
+      --doc-pill-text: #ffffff;
+      --doc-card-head: #f1f5f9;
+      --doc-card-border: #cbd5e1;
+      --doc-line: #e2e8f0;
+      --doc-ink: #0f172a;
+      --doc-muted: #64748b;
+
       width: 210mm;
       height: 297mm;
-      padding: 8.5mm 10mm 7.5mm 10mm;
+      padding: 7mm 10mm 6.5mm 10mm;
       background: #ffffff;
-      color: #111111;
-      font-family: 'Sarabun', sans-serif;
-      font-size: 8.8pt;
-      line-height: 1.25;
+      color: var(--doc-ink);
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 8.2pt;
+      line-height: 1.28;
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      font-variant-numeric: tabular-nums;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    /* Header */
+    /* Optional Toner-Saver Theme */
+    .a4-sheet.theme-minimal {
+      --doc-accent: #334155;
+      --doc-th-bg: #f1f5f9;
+      --doc-th-text: #0f172a;
+      --doc-badge-bg: #f8fafc;
+      --doc-badge-text: #0f172a;
+      --doc-pill-bg: #e2e8f0;
+      --doc-pill-text: #0f172a;
+      --doc-card-head: #f8fafc;
+    }
+
+    .doc-top-bar {
+      height: 3.5px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--doc-accent);
+      margin-bottom: 5.5px;
+      flex-shrink: 0;
+    }
+
+    /* Executive Letterhead */
     .doc-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 9px;
+      gap: 11px;
       padding-bottom: 5.5px;
-      border-bottom: 1.8pt solid #111111;
-      margin-bottom: 5px;
+      border-bottom: 1.25pt solid #1e293b;
+      margin-bottom: 5.5px;
+      flex-shrink: 0;
     }
     .doc-logo {
       width: 44px;
       height: 44px;
       object-fit: contain;
-      filter: grayscale(100%) contrast(1.25);
+      filter: grayscale(100%) contrast(1.2);
       flex-shrink: 0;
     }
-    .doc-title-wrap {
-      flex: 1;
-      min-width: 0;
-    }
+    .doc-title-wrap { flex: 1; min-width: 0; }
     .doc-title-th {
       font-size: 14pt;
-      font-weight: 800;
-      color: #111;
+      font-weight: 700;
+      color: #0f172a;
       line-height: 1.15;
-      letter-spacing: 0.1px;
+      letter-spacing: -0.01em;
     }
     .doc-title-en {
-      font-size: 7.4pt;
-      font-weight: 700;
-      color: #333;
-      letter-spacing: 0.5px;
-      margin-top: 1px;
-    }
-    .doc-addr {
       font-size: 6.9pt;
-      color: #444;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
       margin-top: 1.5px;
     }
-    .doc-page-badge {
-      border: 1.3pt solid #111;
-      background: #f0f1f3;
-      padding: 4px 10px;
-      text-align: center;
-      flex-shrink: 0;
-      border-radius: 2px;
+    .doc-addr {
+      font-size: 6.7pt;
+      color: #64748b;
+      margin-top: 2px;
     }
-    .doc-page-badge .p-main {
-      font-size: 9pt;
-      font-weight: 800;
-      color: #111;
+    .doc-badge {
+      background: var(--doc-badge-bg);
+      color: var(--doc-badge-text);
+      border: 1pt solid #0f172a;
+      border-radius: 7px;
+      padding: 4.5px 11px;
+      text-align: right;
+      flex-shrink: 0;
+      min-width: 108px;
+    }
+    .doc-badge .b-top {
       display: block;
+      font-size: 6.2pt;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      opacity: 0.78;
+      text-transform: uppercase;
+    }
+    .doc-badge .b-main {
+      display: block;
+      font-size: 8.6pt;
+      font-weight: 700;
+      margin-top: 1px;
       line-height: 1.15;
     }
-    .doc-page-badge .p-sub {
-      font-size: 6.5pt;
-      font-weight: 600;
-      color: #444;
-      display: block;
-      margin-top: 1px;
-    }
 
-    /* B&W Executive Section Bars */
-    .doc-sec {
-      background: #e9ecef;
-      border: 0.9pt solid #111;
-      border-left: 3.5pt solid #111;
-      padding: 2.5px 7px;
-      font-size: 9pt;
-      font-weight: 800;
-      color: #111;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 5px;
-      margin-bottom: 0;
-    }
-    .doc-sec .sec-en {
-      font-weight: 600;
-      color: #333;
-      margin-left: 5px;
-      font-size: 8.3pt;
-    }
-    .doc-sec .sec-ref {
-      font-size: 7.3pt;
-      font-weight: 600;
-      color: #333;
-    }
-
-    .doc-subsec {
-      background: #f3f4f6;
-      border: 0.8pt solid #111;
-      border-bottom: 1pt solid #111;
-      padding: 1.8px 6px;
-      font-size: 8.3pt;
-      font-weight: 800;
-      color: #111;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 4.5px;
-    }
-    .doc-subsec .sub-en {
-      font-weight: 600;
-      color: #333;
-      margin-left: 4px;
-      font-size: 7.8pt;
-    }
-    .doc-subsec .sub-ref {
-      font-size: 7pt;
-      font-weight: 600;
-      color: #333;
-    }
-
-    /* Tables */
-    .doc-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      border: 0.9pt solid #111;
-      border-top: none;
-    }
-    .doc-table.top-border { border-top: 0.9pt solid #111; }
-    .doc-table th,
-    .doc-table td {
-      border: 0.55pt solid #666;
-      padding: 2.3px 5px;
-      vertical-align: middle;
-      color: #111;
-    }
-    .doc-table th {
-      background: #f4f5f7;
-      font-weight: 700;
-      text-align: center;
-      font-size: 7.9pt;
-      border-bottom: 0.85pt solid #111;
-    }
-    .doc-table .lbl {
-      background: #fafafa;
-      font-weight: 700;
-      color: #111;
-    }
-    .doc-table .center { text-align: center; }
-    .doc-table .muted { color: #555; font-size: 7.5pt; }
-    .doc-table .val-fill {
-      font-weight: 700;
-      color: #000;
-      font-size: 8.7pt;
-    }
-    .doc-table .val-na {
-      color: #555;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 7.8pt;
-    }
-
-    /* Crisp Print Checkboxes */
-    .chk-list {
+    /* Modern Rounded Checkboxes */
+    .m-chk-list {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 3px 10px;
+      gap: 3px 11px;
     }
-    .chk-item {
+    .m-chk-item {
       display: inline-flex;
       align-items: center;
-      gap: 3.5px;
+      gap: 4px;
       white-space: nowrap;
-      font-size: 8pt;
+      font-size: 7.7pt;
+      color: #1e293b;
+      font-weight: 500;
     }
-    .chk-box {
+    .m-chk-box {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 9.5px;
-      height: 9.5px;
-      border: 0.95pt solid #111;
-      border-radius: 1px;
-      background: #fff;
-      font-size: 8px;
-      font-weight: 900;
-      line-height: 1;
-      color: #111;
+      width: 10.5px;
+      height: 10.5px;
+      border: 1.1pt solid #475569;
+      border-radius: 2.8px;
+      background: #ffffff;
       flex-shrink: 0;
     }
-    .chk-box.on {
-      background: #111;
-      color: #fff;
+    .m-chk-box.on {
+      background: #0f172a;
+      border-color: #0f172a;
+    }
+    .m-chk-box svg {
+      width: 7.5px;
+      height: 7.5px;
+      display: block;
     }
 
-    /* Page 1 Specific Spacious Handwriting Rows */
-    .p1-meta {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr 0.85fr;
-      gap: 12px;
-      padding: 4px 2px 3px;
-      font-size: 8.6pt;
+    /* Architectural Rounded Card */
+    .ecard {
+      border: 0.8pt solid var(--doc-card-border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-bottom: 4.8px;
+      flex-shrink: 0;
     }
-    .p1-meta-item {
+    .ecard-head {
+      background: var(--doc-card-head);
+      border-bottom: 0.7pt solid var(--doc-line);
+      padding: 3px 9px;
       display: flex;
-      align-items: baseline;
-      gap: 5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .p1-meta-item .m-lbl { font-weight: 700; white-space: nowrap; }
-    .p1-meta-item .m-line {
-      flex: 1;
-      border-bottom: 0.75pt solid #333;
-      min-height: 14px;
-    }
-
-    .p1-info-table td { height: 7.4mm; font-size: 8.5pt; }
-    .p1-equip-bar {
-      border: 0.9pt solid #111;
-      border-top: none;
-      padding: 5px 8px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    .ecard-head-left {
+      display: flex;
+      align-items: center;
       gap: 6px;
     }
-    .p1-filter-bar {
-      border: 0.9pt solid #111;
-      border-top: none;
-      padding: 4.5px 8px;
+    .ecard-pill {
+      background: var(--doc-pill-bg);
+      color: var(--doc-pill-text);
+      font-size: 7pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+    .ecard-title {
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ecard-en {
+      font-size: 6.6pt;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    /* Page 1 Meta Strip & Writing Fields */
+    .p1-meta-card {
+      background: #f8fafc;
+      border: 0.8pt solid var(--doc-card-border);
+      border-radius: 7px;
+      padding: 4px 11px 5px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 0.85fr;
+      gap: 14px;
+      margin-bottom: 4.8px;
+      flex-shrink: 0;
+    }
+    .write-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      min-height: 5.5mm;
+    }
+    .write-lbl {
+      font-size: 7.7pt;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+      padding-bottom: 1px;
+    }
+    .write-line {
+      flex: 1;
+      border-bottom: 0.75pt solid #94a3b8;
+      min-height: 4.5mm;
+    }
+
+    .p1-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px 11px 6px;
+      gap: 0;
+    }
+    .p1-col-left {
+      padding-right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+    .p1-col-right {
+      padding-left: 12px;
+      border-left: 0.7pt solid var(--doc-line);
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+    .p1-single-pad {
+      padding: 4px 11px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+    .p1-env-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .p1-equip-grid {
+      padding: 5px 11px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .equip-chip {
+      background: #f8fafc;
+      border: 0.65pt solid #cbd5e1;
+      border-radius: 5px;
+      padding: 3.5px 7px;
+      display: flex;
+      align-items: center;
+    }
+
+    .p1-subbar {
+      background: #f8fafc;
+      border-bottom: 0.7pt solid var(--doc-line);
+      padding: 4px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #fafafa;
-      font-size: 8.3pt;
+      font-size: 7.7pt;
     }
-    .p1-perf-table td {
-      height: 6.35mm;
-      font-size: 8.4pt;
+    .p1-subbar strong { color: #334155; font-weight: 700; }
+
+    /* Sleek Modern Tables */
+    .etable {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
     }
-    .p1-perf-table .grp-divider td {
-      border-top: 1.05pt solid #111;
+    .etable thead th {
+      background: var(--doc-th-bg);
+      color: var(--doc-th-text);
+      font-weight: 600;
+      font-size: 7.4pt;
+      padding: 3.5px 5px;
+      text-align: center;
+      border-right: 0.5pt solid rgba(255,255,255,0.16);
+      letter-spacing: 0.02em;
     }
-    .p1-perf-table .nibp-head td {
-      height: 5.5mm;
-      background: #f0f1f3;
+    .a4-sheet.theme-minimal .etable thead th {
+      border-right: 0.5pt solid #cbd5e1;
+      border-bottom: 0.8pt solid #94a3b8;
+    }
+    .etable thead th:last-child { border-right: none; }
+
+    .etable tbody td {
+      border-bottom: 0.55pt solid #e2e8f0;
+      border-right: 0.55pt solid #e2e8f0;
+      padding: 1.8px 5px;
+      vertical-align: middle;
+      color: #0f172a;
+    }
+    .etable tbody td:last-child { border-right: none; }
+    .etable tbody tr:last-child td { border-bottom: none; }
+
+    .etable .c-center { text-align: center; }
+    .etable .c-lbl {
+      font-weight: 600;
+      color: #1e293b;
+      background: #fafbfc;
+    }
+    .etable .c-muted { color: #64748b; font-size: 7.2pt; }
+    .etable .c-set { font-weight: 600; color: #334155; background: #fcfcfd; }
+    .etable .c-fill { font-weight: 700; color: #0f172a; font-size: 8.1pt; }
+    .etable .c-na { color: #64748b; font-style: italic; font-weight: 500; font-size: 7.3pt; }
+
+    /* Page 1 Performance Table Spacious Handwriting Rhythm */
+    .p1-perf td { height: 5.65mm; font-size: 7.9pt; }
+    .p1-perf tr.grp-top td { border-top: 0.9pt solid #94a3b8; }
+    .p1-perf tr.nibp-sub td {
+      height: 4.8mm;
+      background: #f1f5f9;
       font-weight: 700;
-      font-size: 7.9pt;
-      border-top: 1.05pt solid #111;
-      border-bottom: 0.8pt solid #111;
+      font-size: 7.2pt;
+      color: #334155;
+      border-top: 0.9pt solid #94a3b8;
+      border-bottom: 0.7pt solid #cbd5e1;
     }
-    .p1-bottom-summary {
-      margin-top: 5.5px;
-      border: 0.9pt solid #111;
-      padding: 5.5px 9px;
+
+    .p1-verdict-card {
+      background: #f8fafc;
+      border: 0.8pt solid var(--doc-card-border);
+      border-radius: 7px;
+      padding: 5.5px 11px;
       display: flex;
       align-items: center;
       gap: 14px;
-      font-size: 8.6pt;
-    }
-    .p1-remark-line {
-      flex: 1;
-      border-bottom: 0.7pt solid #444;
-      min-height: 14px;
+      flex-shrink: 0;
     }
 
-    /* Page 2 Specific Tight-Yet-Legible Layout */
+    /* ======================== PAGE 2 MODERN EXECUTIVE ======================== */
     #sheet-p2,
     .a4-sheet.sheet-p2 {
-      padding: 6.5mm 9.5mm 6mm 9.5mm;
+      padding: 6.5mm 10mm 6mm 10mm;
+    }
+    #sheet-p2 .doc-top-bar,
+    .a4-sheet.sheet-p2 .doc-top-bar {
+      margin-bottom: 5px;
     }
     #sheet-p2 .doc-header,
     .a4-sheet.sheet-p2 .doc-header {
-      padding-bottom: 4px;
-      margin-bottom: 3.5px;
+      padding-bottom: 5px;
+      margin-bottom: 5px;
     }
     #sheet-p2 .doc-logo,
     .a4-sheet.sheet-p2 .doc-logo {
-      width: 39px;
-      height: 39px;
+      width: 40px;
+      height: 40px;
     }
-    #sheet-p2 .doc-sec,
-    .a4-sheet.sheet-p2 .doc-sec {
-      margin-top: 3px;
-      padding: 2px 7px;
-      font-size: 8.6pt;
+    #sheet-p2 .doc-title-th,
+    .a4-sheet.sheet-p2 .doc-title-th { font-size: 13pt; }
+
+    .p2-banner {
+      background: var(--doc-th-bg);
+      color: var(--doc-th-text);
+      border-radius: 6px;
+      padding: 3.5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4.5px;
+      flex-shrink: 0;
     }
-    #sheet-p2 .doc-subsec,
-    .a4-sheet.sheet-p2 .doc-subsec {
-      margin-top: 3px;
-      padding: 1.3px 6px;
-      font-size: 8pt;
+    .a4-sheet.theme-minimal .p2-banner {
+      border: 0.8pt solid #94a3b8;
     }
-    .p2-table td {
-      padding: 1.25px 4.5px;
-      font-size: 7.75pt;
-      height: 4.55mm;
+    .p2-banner-title { font-size: 8.5pt; font-weight: 700; }
+    .p2-banner-sub {
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      opacity: 0.82;
+      text-transform: uppercase;
     }
-    .p2-table th {
-      padding: 1.5px 4px;
+
+    #sheet-p2 .ecard,
+    .a4-sheet.sheet-p2 .ecard {
+      margin-bottom: 4.2px;
+      border-radius: 6px;
+    }
+    #sheet-p2 .ecard-head,
+    .a4-sheet.sheet-p2 .ecard-head {
+      padding: 2.2px 8px;
+    }
+    #sheet-p2 .ecard-title,
+    .a4-sheet.sheet-p2 .ecard-title { font-size: 7.9pt; }
+    #sheet-p2 .ecard-en,
+    .a4-sheet.sheet-p2 .ecard-en { font-size: 6.3pt; }
+
+    .p2-tbl thead th {
+      padding: 2.3px 4px;
+      font-size: 7pt;
+    }
+    .p2-tbl tbody td {
+      padding: 1.25px 5px;
+      font-size: 7.45pt;
+      height: 4.4mm;
+    }
+    .p2-strip {
+      background: #f8fafc;
+      border-bottom: 0.6pt solid var(--doc-line);
+      padding: 2.5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 7.4pt;
     }
-    .p2-note {
-      font-size: 6.55pt;
-      color: #333;
-      padding: 1.5px 4px 0.5px;
-      line-height: 1.2;
+    .p2-strip-lbl {
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+      min-width: 82px;
     }
-    .p2-sig-grid {
+    .p2-note-bar {
+      background: #f8fafc;
+      border-top: 0.55pt solid var(--doc-line);
+      padding: 2px 8px;
+      font-size: 6.35pt;
+      color: #475569;
+      line-height: 1.25;
+    }
+
+    /* Executive 3 Signature Cards */
+    .sig-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border: 0.9pt solid #111;
-      border-top: none;
+      gap: 7px;
+      margin-top: 2px;
+      flex-shrink: 0;
     }
-    .p2-sig-col {
-      padding: 2.5px 8px 3.5px;
-      text-align: center;
-      border-right: 0.6pt solid #666;
+    .sig-card {
+      border: 0.8pt solid var(--doc-card-border);
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 3.5px 9px 4.5px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 14.5mm;
+      min-height: 15.5mm;
+      text-align: center;
     }
-    .p2-sig-col:last-child { border-right: none; }
-    .p2-sig-line {
-      border-bottom: 0.65pt dotted #444;
-      height: 6.8mm;
+    .sig-card-top {
+      font-size: 6.3pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      text-align: left;
+    }
+    .sig-line {
+      border-bottom: 0.7pt solid #64748b;
+      height: 6.2mm;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 1px;
+      padding-bottom: 1.5px;
       font-weight: 700;
-      font-size: 8pt;
+      font-size: 7.8pt;
+      color: #0f172a;
     }
-    .p2-sig-role {
-      font-size: 7.2pt;
+    .sig-role {
+      font-size: 7.1pt;
       font-weight: 700;
-      margin-top: 1.5px;
+      color: #1e293b;
+      margin-top: 2px;
     }
-    .p2-sig-date {
-      font-size: 7pt;
-      color: #333;
-      margin-top: 0.5px;
+    .sig-date {
+      font-size: 6.8pt;
+      color: #64748b;
     }
 
+    /* Minimalist Document Footer */
     .doc-footer {
       margin-top: auto;
-      padding-top: 3px;
-      border-top: 0.7pt solid #999;
+      padding-top: 4px;
+      border-top: 0.65pt solid #cbd5e1;
       display: flex;
       justify-content: space-between;
-      font-size: 7.1pt;
-      color: #444;
+      align-items: center;
+      font-size: 6.9pt;
+      color: #64748b;
+      flex-shrink: 0;
     }
+    .doc-footer strong { color: #334155; }
 
     /* ======================== PRINT MEDIA RULES ======================== */
     @media print {
@@ -1191,9 +1235,12 @@
   <div class="modal-backdrop" id="previewModal" aria-hidden="true">
     <div class="modal-bar">
       <div class="modal-tabs">
-        <button type="button" class="modal-tab active" data-ptab="p1">หน้า 1 (ใบเปล่าไว้เขียน)</button>
+        <button type="button" class="modal-tab active" data-ptab="p1">หน้า 1 (ใบเปล่า)</button>
         <button type="button" class="modal-tab" data-ptab="p2-filled">หน้า 2 (ค่าที่กรอก)</button>
         <button type="button" class="modal-tab" data-ptab="p2-blank">หน้า 2 (ใบเปล่า)</button>
+        <span class="modal-divider"></span>
+        <button type="button" class="modal-tab active" data-theme="modern">โมเดิร์น</button>
+        <button type="button" class="modal-tab" data-theme="minimal">ประหยัดหมึก</button>
       </div>
       <button type="button" class="modal-close" id="btnClosePreview">ปิด ✕</button>
     </div>
@@ -1205,11 +1252,12 @@
   <!-- ==================== PRINT ROOT (2 A4 SHEETS) ==================== -->
   <div id="printRoot">
     <section class="a4-sheet" id="sheet-p1"></section>
-    <section class="a4-sheet" id="sheet-p2"></section>
+    <section class="a4-sheet sheet-p2" id="sheet-p2"></section>
   </div>
 
   <script>
     const LOGO_DATA_URI = "data:image/png;base64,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";
+    const WHITE_TICK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
     // ==================== IEC 60601 SYMBOLS (INLINE SVG) ====================
     const SVG = {
@@ -1222,17 +1270,16 @@
       defib: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="12" height="16" rx="1.2"/><path d="M4.5 9.5L2 14l2.5 4.5"/><path d="M23.5 9.5L26 14l-2.5 4.5"/><path d="M15 10l-3 4.5h3.5L13 19"/></svg>`
     };
 
-    // ==================== APPLICATION STATE (NO SAVED DEFAULTS PER Q6) ====================
+    // ==================== APPLICATION STATE ====================
     function createEmptyState() {
       return {
-        mode: 'wizard', // 'wizard' | 'quick'
-        step: 0,        // 0..7
+        mode: 'wizard',
+        step: 0,
         openHelps: {},
 
-        // 5.1 Classification
-        protClass: '',  // 'Class I' | 'Class II' | 'IP'
+        protClass: '',
         noAp: false,
-        mainsType: '',  // 'DPS' | 'NPS' | 'PIE'
+        mainsType: '',
         useMso: false,
         aps: [
           { name: '', type: '', defib: false },
@@ -1243,32 +1290,27 @@
         analyzerSn: '',
         analyzerDue: '',
 
-        // 5.2 Mains Voltage
         vLN: '',
         vLE: '',
         vNE: '',
-        mainsStatus: '', // 'Normal Mains' | 'Reversed Mains' | 'No Ground'
+        mainsStatus: '',
         mainsManual: false,
 
-        // 5.3 Power / Current
         ratedA: '',
         measA: '',
 
-        // 5.4 Protective Earth
-        peLimit: '',    // '0.1' | '0.2' | '0.4' | 'NA'
-        peCurrent: '',  // '25 A' | '>200 mA'
+        peLimit: '',
+        peCurrent: '',
         peMeas: '',
 
-        // 5.5 Insulation
-        insVoltage: '', // '250 VDC' | '500 VDC' | 'NA'
+        insVoltage: '',
         insMainsPE: '',
         insMainsNE: '',
         insApPE: '',
         insApNE: '',
         insMainsAp: '',
-        insMainsApLimit: '', // '2' | '7' | '70'
+        insMainsApLimit: '',
 
-        // 5.6 Leakage Current (µA)
         lkEarthNC: '',
         lkEarthSFC: '',
         lkTouchNC: '',
@@ -1279,12 +1321,10 @@
           { nc: '', sfc: '' }
         ],
 
-        // 5.7 MAP (µA)
-        mapLevel: '', // '110% MAP [IEC 60601-1]' | '100% MAP [IEC 62353]'
+        mapLevel: '',
         mapAp: ['', '', ''],
 
-        // 6 Summary
-        overall: '', // 'PASS' | 'FAIL'
+        overall: '',
         tagDoNotUse: false,
         remarks: '',
         testedBy: '',
@@ -1298,6 +1338,7 @@
 
     let state = createEmptyState();
     let activePreviewTab = 'p1';
+    let docTheme = 'modern'; // 'modern' | 'minimal'
 
     // ==================== HELPERS & CALCULATIONS ====================
     function num(v) {
@@ -1400,7 +1441,7 @@
     function getApLeakLimits(ap) {
       if (state.noAp || !ap.type) return null;
       if (ap.type === 'CF') return { nc: 10, sfc: 50 };
-      return { nc: 100, sfc: 500 }; // B or BF
+      return { nc: 100, sfc: 500 };
     }
 
     function eval56All() {
@@ -1410,11 +1451,8 @@
       ];
       state.aps.forEach((ap, idx) => {
         const lim = getApLeakLimits(ap);
-        if (!lim) {
-          statuses.push('na');
-        } else {
-          statuses.push(evalLeakPair(state.lkAp[idx].nc, state.lkAp[idx].sfc, lim.nc, lim.sfc, false));
-        }
+        if (!lim) statuses.push('na');
+        else statuses.push(evalLeakPair(state.lkAp[idx].nc, state.lkAp[idx].sfc, lim.nc, lim.sfc, false));
       });
       if (statuses.includes('fail')) return 'fail';
       if (statuses.some(s => s === 'pass') && !statuses.includes('pending')) return 'pass';
@@ -1473,7 +1511,7 @@
       return `<span class="badge ${cls}">${esc(customText || txt)}</span>`;
     }
 
-    // ==================== WIZARD STEPS METADATA ====================
+    // ==================== WIZARD STEPS ====================
     const STEPS = [
       { id: '5.1', short: '5.1 จำแนกเครื่อง', dot: () => state.protClass ? 'done' : '' },
       { id: '5.2', short: '5.2 ไฟบ้าน', dot: () => state.mainsStatus === 'Normal Mains' ? 'pass' : (state.mainsStatus ? 'fail' : '') },
@@ -1485,7 +1523,6 @@
       { id: '6',   short: '6 สรุปผล', dot: () => state.overall === 'PASS' ? 'pass' : (state.overall === 'FAIL' ? 'fail' : '') }
     ];
 
-    // ==================== SECTION RENDERERS ====================
     function tipBlock(key, html, extraClass = '') {
       const show = state.mode === 'wizard' || !!state.openHelps[key];
       if (!show) return '';
@@ -1708,7 +1745,7 @@
             <div class="meas-row" style="background:var(--surface-soft);">
               <div class="meas-top">
                 <span class="meas-name">เกณฑ์ผ่าน (+10%)</span>
-                <span class="meas-name" style="color:var(--brand);">${res.limit !== null ? `≤ ${res.limit} A` : '≤ 110% ของพิกัด'}</span>
+                <span class="meas-name" style="color:var(--brand-accent);">${res.limit !== null ? `≤ ${res.limit} A` : '≤ 110% ของพิกัด'}</span>
               </div>
             </div>
           </div>
@@ -1741,7 +1778,7 @@
                 <strong>ข้ามข้อนี้ได้อัตโนมัติ (N/A):</strong> คุณเลือกประเภทเครื่องเป็น <strong>${esc(state.protClass)}</strong> ในข้อ 5.1 ซึ่งไม่มีสายดินป้องกัน (Protective Earth) แอปจะติ๊ก <strong>N/A Class II</strong> ลงใบรายงานให้ครับ
               </div>
             ` : `
-              ${tipBlock('5.4', `<strong>วิธีวัดบน Fluke ESA712:</strong><br>1) เสียบสาย Test Lead สีแดงเข้าขั้วสีแดงบน ESA712 แล้วกด <strong>Zero / Null</strong> ชดเชยความต้านทานสายก่อน<br>2) หนีบปลายสายเข้ากับจุดโลหะ/น็อตกราวด์ที่ตัวเครื่องมือแพทย์ → กดปุ่ม <strong>Ω (Earth Resistance)</strong> อ่านค่าความต้านทาน<br><span style="font-size:12px;opacity:.85;">(หมายเหตุ: ฟอร์มใช้เกณฑ์ IEC 60601-1 คือ 0.1 / 0.2 / 0.4 Ω ตามมาตรฐานที่กำหนด)</span>`)}
+              ${tipBlock('5.4', `<strong>วิธีวัดบน Fluke ESA712:</strong><br>1) เสียบสาย Test Lead สีแดงเข้าขั้วสีแดงบน ESA712 แล้วกด <strong>Zero / Null</strong> ชดเชยความต้านทานสายก่อน<br>2) หนีบปลายสายเข้ากับจุดโลหะ/น็อตกราวด์ที่ตัวเครื่องมือแพทย์ → กดปุ่ม <strong>Ω (Earth Resistance)</strong> อ่านค่าความต้านทาน`)}
 
               <div>
                 <label class="field-label">เลือกเกณฑ์ที่ใช้ (Limit)</label>
@@ -1894,7 +1931,6 @@
           <div class="card-body">
             ${tipBlock('5.6', `<strong>วิธีวัดบน Fluke ESA712 (ไม่ต้องงง!):</strong><br>• กดปุ่ม <strong>µA (Leakage)</strong> แล้วเลือกโหมด Earth / Enclosure (Touch) / Patient<br>• <strong>NC (Normal Condition)</strong> = สภาพปกติ (สลับขั้ว Normal / Reverse ดูค่าที่สูงกว่า)<br>• <strong>SFC (Single Fault)</strong> = กดปุ่มเปิดสวิตช์ตัด Neutral หรือตัด Earth บน ESA712 แล้ว<strong>จดเฉพาะค่าที่มากที่สุด</strong>ลงช่องครับ`)}
 
-            <!-- Earth Leakage -->
             <div class="meas-row ${noEarth ? 'is-na' : ''}">
               <div class="meas-top">
                 <div>
@@ -1917,7 +1953,6 @@
               ` : ''}
             </div>
 
-            <!-- Touch Leakage -->
             <div class="meas-row">
               <div class="meas-top">
                 <div>
@@ -1938,7 +1973,6 @@
               </div>
             </div>
 
-            <!-- Patient Leakage AP 1-3 -->
             ${state.noAp ? `
               <div class="tip-box na-banner"><strong>Patient leakage (AP 1–3):</strong> ข้ามอัตโนมัติ (ไม่มี Applied part)</div>
             ` : `
@@ -2131,11 +2165,9 @@
     ];
 
     function renderApp() {
-      // Mode buttons
       document.getElementById('modeWizard').classList.toggle('active', state.mode === 'wizard');
       document.getElementById('modeQuick').classList.toggle('active', state.mode === 'quick');
 
-      // Stepper
       const stepperWrap = document.getElementById('stepperWrap');
       stepperWrap.style.display = state.mode === 'wizard' ? 'block' : 'none';
       if (state.mode === 'wizard') {
@@ -2147,7 +2179,6 @@
         `).join('');
       }
 
-      // Main content
       const appContent = document.getElementById('appContent');
       if (state.mode === 'wizard') {
         appContent.innerHTML = SECTION_RENDERERS[state.step]() + `
@@ -2163,9 +2194,7 @@
       bindDynamicEvents();
     }
 
-    // ==================== EVENT BINDING ====================
     function bindDynamicEvents() {
-      // Step pills
       document.querySelectorAll('[data-step]').forEach(el => {
         el.addEventListener('click', () => {
           state.step = parseInt(el.dataset.step, 10);
@@ -2174,7 +2203,6 @@
         });
       });
 
-      // Wizard prev/next
       const prev = document.getElementById('btnPrev');
       const next = document.getElementById('btnNext');
       if (prev) prev.addEventListener('click', () => {
@@ -2184,7 +2212,6 @@
         if (state.step < STEPS.length - 1) { state.step++; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       });
 
-      // Help toggles (quick mode)
       document.querySelectorAll('[data-help]').forEach(el => {
         el.addEventListener('click', () => {
           const k = el.dataset.help;
@@ -2193,14 +2220,12 @@
         });
       });
 
-      // Single-choice setters
       document.querySelectorAll('[data-set]').forEach(el => {
         el.addEventListener('click', () => {
           const k = el.dataset.set;
           const v = el.dataset.val;
           state[k] = state[k] === v ? '' : v;
 
-          // Smart assistance on 5.1 choices
           if (k === 'protClass') {
             if (state.protClass === 'Class II' || state.protClass === 'IP') {
               state.peLimit = 'NA';
@@ -2212,7 +2237,6 @@
         });
       });
 
-      // Boolean toggles
       document.querySelectorAll('[data-toggle]').forEach(el => {
         el.addEventListener('click', () => {
           const k = el.dataset.toggle;
@@ -2224,7 +2248,6 @@
         });
       });
 
-      // Applied part type & defib
       document.querySelectorAll('[data-ap-type]').forEach(el => {
         el.addEventListener('click', () => {
           const idx = parseInt(el.dataset.apType, 10);
@@ -2247,7 +2270,6 @@
         });
       });
 
-      // Mains status manual override
       document.querySelectorAll('[data-mains-status]').forEach(el => {
         el.addEventListener('click', () => {
           const v = el.dataset.mainsStatus;
@@ -2257,16 +2279,13 @@
         });
       });
 
-      // Text / number inputs (avoid full re-render on every keystroke to preserve mobile cursor!)
       document.querySelectorAll('[data-field]').forEach(el => {
         el.addEventListener('input', () => {
           const k = el.dataset.field;
           state[k] = el.value;
           if (k === 'vLN' || k === 'vLE' || k === 'vNE') {
             const detected = detectMainsStatus();
-            if (detected && !state.mainsManual) {
-              state.mainsStatus = detected;
-            }
+            if (detected && !state.mainsManual) state.mainsStatus = detected;
           }
           refreshLiveBadges(el);
         });
@@ -2314,7 +2333,6 @@
       }
     }
 
-    // Lightweight inline badge update while typing so mobile keyboard stays smoothly focused
     function refreshLiveBadges(inputEl) {
       const card = inputEl.closest('.card');
       if (!card) return;
@@ -2341,33 +2359,32 @@
       }
     }
 
-    // ==================== B&W EXECUTIVE A4 PRINT TEMPLATES ====================
+    // ==================== MODERN EXECUTIVE A4 TEMPLATES ====================
     function chk(checked, label) {
-      return `<span class="chk-item"><span class="chk-box ${checked ? 'on' : ''}">${checked ? '✓' : ''}</span><span>${label}</span></span>`;
+      return `<span class="m-chk-item"><span class="m-chk-box ${checked ? 'on' : ''}">${checked ? WHITE_TICK_SVG : ''}</span><span>${label}</span></span>`;
     }
 
     function pfBoxes(status, blank) {
       if (blank) {
-        return `<div class="chk-list" style="justify-content:center;gap:6px;">${chk(false, 'PASS')}${chk(false, 'FAIL')}</div>`;
+        return `<div class="m-chk-list" style="justify-content:center;gap:7px;">${chk(false, 'PASS')}${chk(false, 'FAIL')}</div>`;
       }
-      if (status === 'na') {
-        return `<span class="val-na">N/A</span>`;
-      }
-      return `<div class="chk-list" style="justify-content:center;gap:6px;">${chk(status === 'pass', 'PASS')}${chk(status === 'fail', 'FAIL')}</div>`;
+      if (status === 'na') return `<span class="c-na">N/A</span>`;
+      return `<div class="m-chk-list" style="justify-content:center;gap:7px;">${chk(status === 'pass', 'PASS')}${chk(status === 'fail', 'FAIL')}</div>`;
     }
 
-    function docHeaderHtml(pageBadgeText) {
+    function docHeaderHtml(badgeTop, badgeMain) {
       return `
+        <div class="doc-top-bar"></div>
         <div class="doc-header">
           <img class="doc-logo" src="${LOGO_DATA_URI}" alt="BWM" />
           <div class="doc-title-wrap">
             <div class="doc-title-th">ใบรายงานการสอบเทียบเครื่องมือแพทย์</div>
-            <div class="doc-title-en">MEDICAL EQUIPMENT CALIBRATION &amp; ELECTRICAL SAFETY REPORT</div>
-            <div class="doc-addr">25/31 หมู่ 12 ต.บึงคำพร้อย อ.ลำลูกกา จ.ปทุมธานี 12150 &nbsp;•&nbsp; โทร 02-152-7310 / 084-142-4140 &nbsp;•&nbsp; Beworldmedical@gmail.com</div>
+            <div class="doc-title-en">Medical Equipment Calibration &amp; Electrical Safety Report</div>
+            <div class="doc-addr">25/31 หมู่ 12 ต.บึงคำพร้อย อ.ลำลูกกา จ.ปทุมธานี 12150 &nbsp;•&nbsp; โทร. 02-152-7310 / 084-142-4140 &nbsp;•&nbsp; Beworldmedical@gmail.com</div>
           </div>
-          <div class="doc-page-badge">
-            <span class="p-main">${pageBadgeText}</span>
-            <span class="p-sub">IEC 60601-1 / 62353</span>
+          <div class="doc-badge">
+            <span class="b-top">${badgeTop}</span>
+            <span class="b-main">${badgeMain}</span>
           </div>
         </div>
       `;
@@ -2375,191 +2392,213 @@
 
     function buildPage1Html() {
       return `
-        ${docHeaderHtml('หน้า 1 / FRONT')}
+        ${docHeaderHtml('หน้า 1 / FRONT', 'Performance Test')}
 
-        <div class="p1-meta">
-          <div class="p1-meta-item"><span class="m-lbl">วันที่สอบเทียบ</span><span class="m-line"></span></div>
-          <div class="p1-meta-item"><span class="m-lbl">ผู้ดำเนินการ</span><span class="m-line"></span></div>
-          <div class="p1-meta-item"><span class="m-lbl">Job No.</span><span class="m-line"></span></div>
-        </div>
-
-        <div class="doc-sec">
-          <span>1 &nbsp;ข้อมูลเครื่องมือ <span class="sec-en">Instrument Information</span></span>
-        </div>
-        <table class="doc-table p1-info-table">
-          <colgroup>
-            <col style="width:15%"/><col style="width:35%"/><col style="width:14%"/><col style="width:36%"/>
-          </colgroup>
-          <tr>
-            <td class="lbl">ชื่อเครื่อง</td><td></td>
-            <td class="lbl">Serial No.</td><td></td>
-          </tr>
-          <tr>
-            <td class="lbl">ยี่ห้อ</td><td></td>
-            <td class="lbl">Tag No.</td><td></td>
-          </tr>
-          <tr>
-            <td class="lbl">รุ่น (Model)</td><td></td>
-            <td class="lbl">ลักษณะงาน</td>
-            <td><div class="chk-list">${chk(false, 'PM')}${chk(false, 'ก่อนซ่อม')}${chk(false, 'หลังซ่อม')}</div></td>
-          </tr>
-          <tr>
-            <td class="lbl">อุณหภูมิ (°C)</td><td></td>
-            <td class="lbl">ความชื้น (%RH)</td><td></td>
-          </tr>
-        </table>
-
-        <div class="doc-sec">
-          <span>2 &nbsp;ข้อมูลลูกค้า <span class="sec-en">Customer Information</span></span>
-        </div>
-        <table class="doc-table p1-info-table">
-          <colgroup>
-            <col style="width:17%"/><col style="width:33%"/><col style="width:16%"/><col style="width:34%"/>
-          </colgroup>
-          <tr>
-            <td class="lbl">โรงพยาบาล/บริษัท</td><td colspan="3"></td>
-          </tr>
-          <tr>
-            <td class="lbl">หน่วยงาน</td><td></td>
-            <td class="lbl">ผู้ติดต่อ / โทร</td><td></td>
-          </tr>
-        </table>
-
-        <div class="doc-sec">
-          <span>3 &nbsp;เครื่องสอบเทียบที่ใช้ <span class="sec-en">Calibration Equipment (ติ๊กเลือก)</span></span>
-        </div>
-        <div class="p1-equip-bar">
-          ${chk(false, 'Fluke ProSim 8')}
-          ${chk(false, 'Fluke BP Pump 2')}
-          ${chk(false, 'Fluke IMPULSE 7000DP')}
-          ${chk(false, 'Fluke SpO2 Index 2')}
+        <div class="p1-meta-card">
+          <div class="write-row"><span class="write-lbl">วันที่สอบเทียบ</span><span class="write-line"></span></div>
+          <div class="write-row"><span class="write-lbl">ผู้ดำเนินการ</span><span class="write-line"></span></div>
+          <div class="write-row"><span class="write-lbl">Job No.</span><span class="write-line"></span></div>
         </div>
 
-        <div class="doc-sec">
-          <span>4 &nbsp;ผลการสอบเทียบ <span class="sec-en">Performance Test</span></span>
-        </div>
-        <div class="p1-filter-bar">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong>ชนิดผู้ป่วย (NIBP):</strong>
-            ${chk(false, 'Adult')}${chk(false, 'NEO')}
+        <!-- 01 Instrument Info -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">01</span>
+              <span class="ecard-title">ข้อมูลเครื่องมือ</span>
+            </div>
+            <span class="ecard-en">Instrument Information</span>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong>ชนิด SpO2:</strong>
-            ${chk(false, 'Standard')}${chk(false, 'Masimo')}${chk(false, '_______________')}
+          <div class="p1-two-col">
+            <div class="p1-col-left">
+              <div class="write-row"><span class="write-lbl" style="width:66px;">ชื่อเครื่อง</span><span class="write-line"></span></div>
+              <div class="write-row"><span class="write-lbl" style="width:66px;">ยี่ห้อ</span><span class="write-line"></span></div>
+              <div class="write-row"><span class="write-lbl" style="width:66px;">รุ่น (Model)</span><span class="write-line"></span></div>
+              <div class="p1-env-split">
+                <div class="write-row"><span class="write-lbl">อุณหภูมิ (°C)</span><span class="write-line"></span></div>
+                <div class="write-row"><span class="write-lbl">ความชื้น (%RH)</span><span class="write-line"></span></div>
+              </div>
+            </div>
+            <div class="p1-col-right">
+              <div class="write-row"><span class="write-lbl" style="width:64px;">Serial No.</span><span class="write-line"></span></div>
+              <div class="write-row"><span class="write-lbl" style="width:64px;">Tag No.</span><span class="write-line"></span></div>
+              <div class="write-row" style="align-items:center;padding-top:4px;">
+                <span class="write-lbl" style="width:64px;">ลักษณะงาน</span>
+                <div class="m-chk-list" style="gap:8px;">
+                  ${chk(false, 'PM')}${chk(false, 'ก่อนซ่อม')}${chk(false, 'หลังซ่อม')}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <table class="doc-table p1-perf-table">
-          <colgroup>
-            <col style="width:18%"/>
-            <col style="width:9%"/><col style="width:9%"/>
-            <col style="width:10%"/>
-            <col style="width:18%"/><col style="width:18%"/><col style="width:18%"/>
-          </colgroup>
-          <thead>
-            <tr>
-              <th>รายการทดสอบ</th>
-              <th colspan="2">ค่าที่ตั้ง</th>
-              <th>หน่วย</th>
-              <th>ครั้งที่ 1</th>
-              <th>ครั้งที่ 2</th>
-              <th>ครั้งที่ 3</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td rowspan="3" class="lbl center">Heart Rate</td>
-              <td colspan="2" class="center">60</td>
-              <td rowspan="3" class="center muted">BPM</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr><td colspan="2" class="center">80</td><td></td><td></td><td></td></tr>
-            <tr><td colspan="2" class="center">120</td><td></td><td></td><td></td></tr>
+        <!-- 02 Customer Info -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">02</span>
+              <span class="ecard-title">ข้อมูลลูกค้า</span>
+            </div>
+            <span class="ecard-en">Customer Information</span>
+          </div>
+          <div class="p1-single-pad">
+            <div class="write-row"><span class="write-lbl" style="width:94px;">โรงพยาบาล / บริษัท</span><span class="write-line"></span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+              <div class="write-row"><span class="write-lbl" style="width:64px;">หน่วยงาน</span><span class="write-line"></span></div>
+              <div class="write-row"><span class="write-lbl" style="width:74px;">ผู้ติดต่อ / โทร</span><span class="write-line"></span></div>
+            </div>
+          </div>
+        </div>
 
-            <tr class="grp-divider">
-              <td rowspan="3" class="lbl center">Pulse Rate</td>
-              <td colspan="2" class="center">60</td>
-              <td rowspan="3" class="center muted">BPM</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr><td colspan="2" class="center">80</td><td></td><td></td><td></td></tr>
-            <tr><td colspan="2" class="center">120</td><td></td><td></td><td></td></tr>
+        <!-- 03 Calibration Equipment -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">03</span>
+              <span class="ecard-title">เครื่องสอบเทียบที่ใช้ (ติ๊กเลือก)</span>
+            </div>
+            <span class="ecard-en">Calibration Equipment</span>
+          </div>
+          <div class="p1-equip-grid">
+            <div class="equip-chip">${chk(false, 'Fluke ProSim 8')}</div>
+            <div class="equip-chip">${chk(false, 'Fluke BP Pump 2')}</div>
+            <div class="equip-chip">${chk(false, 'Fluke IMPULSE 7000DP')}</div>
+            <div class="equip-chip">${chk(false, 'Fluke SpO2 Index 2')}</div>
+          </div>
+        </div>
 
-            <tr class="nibp-head">
-              <td class="center">NIBP</td>
-              <td class="center">Adult</td>
-              <td class="center">NEO</td>
-              <td colspan="4"></td>
-            </tr>
-            <tr>
-              <td rowspan="3" class="lbl center">Systolic</td>
-              <td class="center">100</td><td class="center">60</td>
-              <td rowspan="9" class="center muted">mmHg</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr><td class="center">120</td><td class="center">80</td><td></td><td></td><td></td></tr>
-            <tr><td class="center">150</td><td class="center">100</td><td></td><td></td><td></td></tr>
-            <tr>
-              <td rowspan="3" class="lbl center">Diastolic</td>
-              <td class="center">65</td><td class="center">30</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr><td class="center">80</td><td class="center">50</td><td></td><td></td><td></td></tr>
-            <tr><td class="center">100</td><td class="center">70</td><td></td><td></td><td></td></tr>
-            <tr>
-              <td rowspan="3" class="lbl center">Mean</td>
-              <td class="center">76</td><td class="center">40</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr><td class="center">93</td><td class="center">60</td><td></td><td></td><td></td></tr>
-            <tr><td class="center">116</td><td class="center">80</td><td></td><td></td><td></td></tr>
+        <!-- 04 Performance Test -->
+        <div class="ecard" style="flex:0 0 auto;">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">04</span>
+              <span class="ecard-title">ผลการสอบเทียบ</span>
+            </div>
+            <span class="ecard-en">Performance Test</span>
+          </div>
+          <div class="p1-subbar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>ชนิดผู้ป่วย (NIBP):</strong>
+              ${chk(false, 'Adult')}${chk(false, 'NEO')}
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>ชนิด SpO2:</strong>
+              ${chk(false, 'Standard')}${chk(false, 'Masimo')}${chk(false, '________________')}
+            </div>
+          </div>
 
-            <tr class="grp-divider">
-              <td rowspan="3" class="lbl center">SpO2</td>
-              <td colspan="2" class="center">90</td>
-              <td rowspan="3" class="center muted">%SpO2</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr><td colspan="2" class="center">94</td><td></td><td></td><td></td></tr>
-            <tr><td colspan="2" class="center">98</td><td></td><td></td><td></td></tr>
+          <table class="etable p1-perf">
+            <colgroup>
+              <col style="width:18%"/>
+              <col style="width:9%"/><col style="width:9%"/>
+              <col style="width:10%"/>
+              <col style="width:18%"/><col style="width:18%"/><col style="width:18%"/>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>รายการทดสอบ</th>
+                <th colspan="2">ค่าที่ตั้ง</th>
+                <th>หน่วย</th>
+                <th>ครั้งที่ 1</th>
+                <th>ครั้งที่ 2</th>
+                <th>ครั้งที่ 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="3" class="c-lbl c-center">Heart Rate</td>
+                <td colspan="2" class="c-set c-center">60</td>
+                <td rowspan="3" class="c-muted c-center">BPM</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr><td colspan="2" class="c-set c-center">80</td><td></td><td></td><td></td></tr>
+              <tr><td colspan="2" class="c-set c-center">120</td><td></td><td></td><td></td></tr>
 
-            <tr class="grp-divider">
-              <td rowspan="4" class="lbl center">Defibrillator<br/>(Energy)</td>
-              <td colspan="2" class="center">50</td>
-              <td rowspan="4" class="center muted">Joules</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr><td colspan="2" class="center">100</td><td></td><td></td><td></td></tr>
-            <tr><td colspan="2" class="center">200</td><td></td><td></td><td></td></tr>
-            <tr><td colspan="2" class="center">270</td><td></td><td></td><td></td></tr>
-            <tr>
-              <td class="lbl center">Charge Time</td>
-              <td colspan="2" class="center muted">—</td>
-              <td class="center muted">ms</td>
-              <td></td><td></td><td></td>
-            </tr>
-            <tr>
-              <td class="lbl center">Sync Time</td>
-              <td colspan="2" class="center muted">—</td>
-              <td class="center muted">ms</td>
-              <td></td><td></td><td></td>
-            </tr>
-          </tbody>
-        </table>
+              <tr class="grp-top">
+                <td rowspan="3" class="c-lbl c-center">Pulse Rate</td>
+                <td colspan="2" class="c-set c-center">60</td>
+                <td rowspan="3" class="c-muted c-center">BPM</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr><td colspan="2" class="c-set c-center">80</td><td></td><td></td><td></td></tr>
+              <tr><td colspan="2" class="c-set c-center">120</td><td></td><td></td><td></td></tr>
 
-        <div class="p1-bottom-summary">
-          <strong>สรุปผล</strong>
-          <div class="chk-list" style="gap:14px;">
+              <tr class="nibp-sub">
+                <td class="c-center">NIBP</td>
+                <td class="c-center">Adult</td>
+                <td class="c-center">NEO</td>
+                <td colspan="4"></td>
+              </tr>
+              <tr>
+                <td rowspan="3" class="c-lbl c-center">Systolic</td>
+                <td class="c-set c-center">100</td><td class="c-set c-center">60</td>
+                <td rowspan="9" class="c-muted c-center">mmHg</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr><td class="c-set c-center">120</td><td class="c-set c-center">80</td><td></td><td></td><td></td></tr>
+              <tr><td class="c-set c-center">150</td><td class="c-set c-center">100</td><td></td><td></td><td></td></tr>
+              <tr>
+                <td rowspan="3" class="c-lbl c-center">Diastolic</td>
+                <td class="c-set c-center">65</td><td class="c-set c-center">30</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr><td class="c-set c-center">80</td><td class="c-set c-center">50</td><td></td><td></td><td></td></tr>
+              <tr><td class="c-set c-center">100</td><td class="c-set c-center">70</td><td></td><td></td><td></td></tr>
+              <tr>
+                <td rowspan="3" class="c-lbl c-center">Mean</td>
+                <td class="c-set c-center">76</td><td class="c-set c-center">40</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr><td class="c-set c-center">93</td><td class="c-set c-center">60</td><td></td><td></td><td></td></tr>
+              <tr><td class="c-set c-center">116</td><td class="c-set c-center">80</td><td></td><td></td><td></td></tr>
+
+              <tr class="grp-top">
+                <td rowspan="3" class="c-lbl c-center">SpO2</td>
+                <td colspan="2" class="c-set c-center">90</td>
+                <td rowspan="3" class="c-muted c-center">%SpO2</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr><td colspan="2" class="c-set c-center">94</td><td></td><td></td><td></td></tr>
+              <tr><td colspan="2" class="c-set c-center">98</td><td></td><td></td><td></td></tr>
+
+              <tr class="grp-top">
+                <td rowspan="4" class="c-lbl c-center">Defibrillator<br/>(Energy)</td>
+                <td colspan="2" class="c-set c-center">50</td>
+                <td rowspan="4" class="c-muted c-center">Joules</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr><td colspan="2" class="c-set c-center">100</td><td></td><td></td><td></td></tr>
+              <tr><td colspan="2" class="c-set c-center">200</td><td></td><td></td><td></td></tr>
+              <tr><td colspan="2" class="c-set c-center">270</td><td></td><td></td><td></td></tr>
+              <tr>
+                <td class="c-lbl c-center">Charge Time</td>
+                <td colspan="2" class="c-muted c-center">—</td>
+                <td class="c-muted c-center">ms</td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="c-lbl c-center">Sync Time</td>
+                <td colspan="2" class="c-muted c-center">—</td>
+                <td class="c-muted c-center">ms</td>
+                <td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p1-verdict-card">
+          <strong style="font-size:8.4pt;color:#0f172a;white-space:nowrap;">สรุปผล</strong>
+          <div class="m-chk-list" style="gap:14px;">
             ${chk(false, 'PASS (ผ่าน)')}
             ${chk(false, 'FAIL (ไม่ผ่าน)')}
           </div>
-          <strong style="margin-left:8px;">หมายเหตุ</strong>
-          <span class="p1-remark-line"></span>
+          <span class="write-lbl" style="margin-left:8px;">หมายเหตุ</span>
+          <span class="write-line" style="min-height:4.2mm;"></span>
         </div>
 
         <div class="doc-footer">
-          <span>อ้างอิง IEC 60601-1 / IEC 62353</span>
-          <span>1 / 2</span>
+          <span>อ้างอิงมาตรฐาน <strong>IEC 60601-1 / IEC 62353</strong> &nbsp;•&nbsp; Beworld Medical</span>
+          <span>หน้า <strong>1 / 2</strong></span>
         </div>
       `;
     }
@@ -2574,411 +2613,476 @@
 
       function showVal(v, isNaRow) {
         if (blank) return '';
-        if (isNaRow) return '<span class="val-na">N/A</span>';
-        return v ? `<span class="val-fill">${esc(v)}</span>` : '';
+        if (isNaRow) return '<span class="c-na">N/A</span>';
+        return v ? `<span class="c-fill">${esc(v)}</span>` : '';
       }
 
       return `
-        ${docHeaderHtml('หน้า 2 / BACK')}
+        ${docHeaderHtml('หน้า 2 / BACK', 'Electrical Safety')}
 
-        <div class="doc-sec">
-          <span>5 &nbsp;การทดสอบความปลอดภัยทางไฟฟ้า <span class="sec-en">Electrical Safety Test (IEC 60601-1)</span></span>
+        <div class="p2-banner">
+          <span class="p2-banner-title">05 &nbsp;การทดสอบความปลอดภัยทางไฟฟ้า (IEC 60601-1)</span>
+          <span class="p2-banner-sub">Electrical Safety Test</span>
         </div>
 
-        <!-- 5.1 -->
-        <div class="doc-subsec">
-          <span>5.1 &nbsp;การจำแนกเครื่อง <span class="sub-en">Classification</span></span>
-          <span class="sub-ref">IEC 60601-1 / IEC 62353</span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:19%"/><col style="width:36%"/><col style="width:23%"/><col style="width:22%"/>
-          </colgroup>
-          <tr>
-            <td class="lbl">ประเภทการป้องกัน</td>
-            <td colspan="2">
-              <div class="chk-list">
-                ${chk(!blank && s.protClass === 'Class I', 'Class I')}
-                ${chk(!blank && s.protClass === 'Class II', 'Class II')}
-                ${chk(!blank && s.protClass === 'IP', 'IP (แบตเตอรี่ภายใน)')}
-              </div>
-            </td>
-            <td>${chk(!blank && s.noAp, 'ไม่มี Applied part')}</td>
-          </tr>
-          <tr>
-            <td class="lbl">การต่อไฟ Mains</td>
-            <td colspan="2">
-              <div class="chk-list">
-                ${chk(!blank && s.mainsType === 'DPS', 'DPS สายถอดได้')}
-                ${chk(!blank && s.mainsType === 'NPS', 'NPS สายติดเครื่อง')}
-                ${chk(!blank && s.mainsType === 'PIE', 'PIE ติดถาวร')}
-              </div>
-            </td>
-            <td>${chk(!blank && s.useMso, 'ใช้ MSO / UPS')}</td>
-          </tr>
-          ${[0, 1, 2].map(i => `
-            <tr>
-              <td class="lbl">Applied part ${i + 1}</td>
-              <td>${!blank && !s.noAp && s.aps[i].name ? `<span class="val-fill">${esc(s.aps[i].name)}</span>` : ''}</td>
-              <td>
-                <div class="chk-list" style="gap:7px;">
-                  ${chk(!blank && !s.noAp && s.aps[i].type === 'B', 'B')}
-                  ${chk(!blank && !s.noAp && s.aps[i].type === 'BF', 'BF')}
-                  ${chk(!blank && !s.noAp && s.aps[i].type === 'CF', 'CF')}
-                </div>
-              </td>
-              <td>${chk(!blank && !s.noAp && s.aps[i].defib, 'Defib-proof')}</td>
-            </tr>
-          `).join('')}
-          <tr>
-            <td class="lbl">เครื่องทดสอบ Analyzer</td>
-            <td class="center"><strong>${esc(blank ? 'Fluke ESA712' : (s.analyzerName || 'Fluke ESA712'))}</strong></td>
-            <td><span class="muted">S/N:</span> ${!blank && s.analyzerSn ? `<span class="val-fill">${esc(s.analyzerSn)}</span>` : ''}</td>
-            <td><span class="muted">Cal. due:</span> ${!blank && s.analyzerDue ? `<span class="val-fill">${esc(s.analyzerDue)}</span>` : ''}</td>
-          </tr>
-        </table>
-
-        <!-- 5.2 -->
-        <div class="doc-subsec">
-          <span>5.2 &nbsp;แรงดันไฟฟ้าแหล่งจ่าย <span class="sub-en">Mains Voltage</span></span>
-          <span class="sub-ref">บันทึกค่า แล้วเลือกสถานะที่พบ</span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:27%"/><col style="width:19%"/><col style="width:18%"/><col style="width:18%"/><col style="width:18%"/>
-          </colgroup>
-          <thead>
-            <tr>
-              <th>จุดวัด Test point</th>
-              <th>ค่าที่วัด (Vac)</th>
-              <th>ถ้า Normal</th>
-              <th>ถ้า Reversed</th>
-              <th>ถ้า No Ground</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="lbl">Line (Live) to Neutral</td>
-              <td class="center">${showVal(s.vLN, false)}</td>
-              <td class="center muted">≈ 230 Vac</td>
-              <td class="center muted">≈ 230 Vac</td>
-              <td class="center muted">≈ 230 Vac</td>
-            </tr>
-            <tr>
-              <td class="lbl">Line (Live) to Earth</td>
-              <td class="center">${showVal(s.vLE, false)}</td>
-              <td class="center muted">≈ 230 Vac</td>
-              <td class="center muted">≈ 0 Vac</td>
-              <td class="center muted">≠ 0 / 230 Vac</td>
-            </tr>
-            <tr>
-              <td class="lbl">Neutral to Earth</td>
-              <td class="center">${showVal(s.vNE, false)}</td>
-              <td class="center muted">≈ 0 Vac</td>
-              <td class="center muted">≈ 230 Vac</td>
-              <td class="center muted">≠ 0 / 230 Vac</td>
-            </tr>
-            <tr>
-              <td class="lbl">สถานะที่พบ</td>
-              <td colspan="4">
-                <div class="chk-list" style="gap:16px;">
-                  ${chk(!blank && s.mainsStatus === 'Normal Mains', 'Normal Mains')}
-                  ${chk(!blank && s.mainsStatus === 'Reversed Mains', 'Reversed Mains')}
-                  ${chk(!blank && s.mainsStatus === 'No Ground', 'No Ground')}
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- 5.3 -->
-        <div class="doc-subsec">
-          <span>5.3 &nbsp;กำลังไฟ/กระแสที่ใช้ <span class="sub-en">Power / Current</span></span>
-          <span class="sub-ref">เกณฑ์ ≤ 110% ของพิกัด</span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:22%"/><col style="width:19%"/><col style="width:19%"/><col style="width:19%"/><col style="width:21%"/>
-          </colgroup>
-          <thead>
-            <tr>
-              <th>รายการ</th>
-              <th>พิกัดป้ายเครื่อง</th>
-              <th>เกณฑ์ (+10%)</th>
-              <th>ค่าที่วัดได้</th>
-              <th>ผล</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="lbl">กระแสไฟฟ้า (A)</td>
-              <td class="center">${showVal(s.ratedA, false)}</td>
-              <td class="center">${!blank && r53.limit !== null ? `<span class="val-fill">≤ ${r53.limit} A</span>` : '<span class="muted">≤ 110%</span>'}</td>
-              <td class="center">${showVal(s.measA, false)}</td>
-              <td class="center">${pfBoxes(r53.status, blank)}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- 5.4 (EXACT PAPER WORDING 0.1 / 0.2 / 0.4 Ω PRESERVED PER Q4) -->
-        <div class="doc-subsec">
-          <span>5.4 &nbsp;ความต้านทานสายดิน <span class="sub-en">Protective Earth – Class I</span></span>
-          <span class="sub-ref">IEC 60601-1 cl. 8.6.4</span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:19%"/><col style="width:24%"/><col style="width:14%"/><col style="width:22%"/><col style="width:21%"/>
-          </colgroup>
-          <tr>
-            <td class="lbl">เกณฑ์ที่ใช้ Limit</td>
-            <td colspan="4">
-              <div class="chk-list" style="gap:11px;">
-                ${chk(!blank && !noEarth && s.peLimit === '0.1', '0.1 Ω สายไฟถอดได้')}
-                ${chk(!blank && !noEarth && s.peLimit === '0.2', '0.2 Ω ตัวเครื่อง')}
-                ${chk(!blank && !noEarth && s.peLimit === '0.4', '0.4 Ω เครื่อง+MSO')}
-                ${chk(!blank && (noEarth || s.peLimit === 'NA'), 'N/A Class II')}
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td class="lbl">ค่าที่วัดได้ (Ω)</td>
-            <td class="center">${showVal(s.peMeas, noEarth || s.peLimit === 'NA')}</td>
-            <td class="lbl center">กระแสทดสอบ</td>
-            <td class="center">
-              <div class="chk-list" style="justify-content:center;gap:8px;">
-                ${chk(!blank && !noEarth && s.peCurrent === '25 A', '25 A')}
-                ${chk(!blank && !noEarth && s.peCurrent === '>200 mA', '>200 mA')}
-              </div>
-            </td>
-            <td class="center">${pfBoxes(r54.status, blank)}</td>
-          </tr>
-        </table>
-
-        <!-- 5.5 -->
-        <div class="doc-subsec">
-          <span>5.5 &nbsp;ความต้านทานฉนวน <span class="sub-en">Insulation (ถ้ากำหนด)</span></span>
-          <span class="sub-ref">Mains–AP: Class I,B ≥2 • II,B ≥7 • F ≥70</span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:30%"/><col style="width:23%"/><col style="width:26%"/><col style="width:21%"/>
-          </colgroup>
-          <thead>
-            <tr>
-              <td class="lbl" style="text-align:left;background:#fafafa;">แรงดันทดสอบ</td>
-              <td colspan="3" style="text-align:left;background:#fff;">
-                <div class="chk-list" style="gap:14px;">
-                  ${chk(!blank && s.insVoltage === '250 VDC', '250 VDC')}
-                  ${chk(!blank && s.insVoltage === '500 VDC', '500 VDC')}
-                  ${chk(!blank && s.insVoltage === 'NA', 'ไม่ได้ทดสอบ (N/A)')}
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th>จุดวัด Test point</th>
-              <th>ค่าที่วัด (MΩ)</th>
-              <th>เกณฑ์ Limit (≥)</th>
-              <th>ผล</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="lbl">Mains – PE</td>
-              <td class="center">${showVal(s.insMainsPE, insNaAll || noEarth)}</td>
-              <td class="center muted">2 MΩ</td>
-              <td class="center">${pfBoxes(evalInsRow(s.insMainsPE, 2, insNaAll || noEarth), blank)}</td>
-            </tr>
-            <tr>
-              <td class="lbl">Mains – Enclosure (NE)</td>
-              <td class="center">${showVal(s.insMainsNE, insNaAll)}</td>
-              <td class="center muted">7 MΩ</td>
-              <td class="center">${pfBoxes(evalInsRow(s.insMainsNE, 7, insNaAll), blank)}</td>
-            </tr>
-            <tr>
-              <td class="lbl">Applied part – PE</td>
-              <td class="center">${showVal(s.insApPE, insNaAll || s.noAp || noEarth)}</td>
-              <td class="center muted">70 MΩ</td>
-              <td class="center">${pfBoxes(evalInsRow(s.insApPE, 70, insNaAll || s.noAp || noEarth), blank)}</td>
-            </tr>
-            <tr>
-              <td class="lbl">Applied part – Enclosure</td>
-              <td class="center">${showVal(s.insApNE, insNaAll || s.noAp)}</td>
-              <td class="center muted">70 MΩ</td>
-              <td class="center">${pfBoxes(evalInsRow(s.insApNE, 70, insNaAll || s.noAp), blank)}</td>
-            </tr>
-            <tr>
-              <td class="lbl">Mains – Applied part</td>
-              <td class="center">${showVal(s.insMainsAp, insNaAll || s.noAp)}</td>
-              <td class="center">
-                <div class="chk-list" style="justify-content:center;gap:8px;">
-                  ${chk(!blank && !insNaAll && !s.noAp && apInsLim === '2', '2')}
-                  ${chk(!blank && !insNaAll && !s.noAp && apInsLim === '7', '7')}
-                  ${chk(!blank && !insNaAll && !s.noAp && apInsLim === '70', '70')}
-                </div>
-              </td>
-              <td class="center">${pfBoxes(evalInsRow(s.insMainsAp, apInsLim, insNaAll || s.noAp), blank)}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- 5.6 -->
-        <div class="doc-subsec">
-          <span>5.6 &nbsp;กระแสไฟรั่ว <span class="sub-en">Leakage Current (µA) – บันทึกเฉพาะค่าสูงสุด</span></span>
-          <span class="sub-ref">IEC 60601-1 cl. 8.7</span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:18%"/><col style="width:11%"/>
-            <col style="width:11%"/><col style="width:11%"/>
-            <col style="width:14%"/><col style="width:14%"/>
-            <col style="width:21%"/>
-          </colgroup>
-          <thead>
-            <tr>
-              <th colspan="2" rowspan="2">รายการวัด Measurement</th>
-              <th colspan="2">เกณฑ์ Limit</th>
-              <th colspan="2">ค่าสูงสุดที่วัดได้ Max</th>
-              <th rowspan="2">ผล</th>
-            </tr>
-            <tr>
-              <th>NC</th><th>SFC</th><th>NC</th><th>SFC</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td colspan="2" class="lbl">Earth leakage (ลงดิน)</td>
-              <td class="center muted">5,000</td>
-              <td class="center muted">10,000</td>
-              <td class="center">${showVal(s.lkEarthNC, noEarth)}</td>
-              <td class="center">${showVal(s.lkEarthSFC, noEarth)}</td>
-              <td class="center">${pfBoxes(evalLeakPair(s.lkEarthNC, s.lkEarthSFC, 5000, 10000, noEarth), blank)}</td>
-            </tr>
-            <tr>
-              <td colspan="2" class="lbl">Touch (Enclosure)</td>
-              <td class="center muted">100</td>
-              <td class="center muted">500</td>
-              <td class="center">${showVal(s.lkTouchNC, false)}</td>
-              <td class="center">${showVal(s.lkTouchSFC, false)}</td>
-              <td class="center">${pfBoxes(evalLeakPair(s.lkTouchNC, s.lkTouchSFC, 100, 500, false), blank)}</td>
-            </tr>
-            ${[0, 1, 2].map(i => {
-              const ap = s.aps[i];
-              const lim = blank ? null : getApLeakLimits(ap);
-              const isRowNa = !blank && !lim;
-              const st = blank ? 'pending' : (lim ? evalLeakPair(s.lkAp[i].nc, s.lkAp[i].sfc, lim.nc, lim.sfc, false) : 'na');
-              return `
-                <tr>
-                  ${i === 0 ? `<td rowspan="3" class="lbl center">Patient<br/>leakage</td>` : ''}
-                  <td class="center lbl">AP ${i + 1}</td>
-                  <td class="center muted">${blank ? '100 / 10' : (lim ? lim.nc : '—')}</td>
-                  <td class="center muted">${blank ? '500 / 50' : (lim ? lim.sfc : '—')}</td>
-                  <td class="center">${showVal(s.lkAp[i].nc, isRowNa)}</td>
-                  <td class="center">${showVal(s.lkAp[i].sfc, isRowNa)}</td>
-                  <td class="center">${pfBoxes(st, blank)}</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-        <div class="p2-note">
-          ทดสอบครบทุกเงื่อนไข (Normal/Reverse × ปกติ, ตัด Neutral, ตัดสายดิน) บันทึกเฉพาะค่าสูงสุด • NC = เงื่อนไขปกติ • SFC = ตัด Neutral/สายดิน • เกณฑ์ Patient leakage = B,BF / CF (ใช้ชนิดจาก 5.1)
-        </div>
-
-        <!-- 5.7 (AUTO N/A FOR TYPE B PER Q4) -->
-        <div class="doc-subsec">
-          <span>5.7 &nbsp;Mains on Applied Part (MAP) – F-type <span class="sub-en">(บันทึกเฉพาะค่าสูงสุด)</span></span>
-          <span class="sub-ref">IEC 60601-1 cl. 8.7.4.7</span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:27%"/><col style="width:20%"/><col style="width:32%"/><col style="width:21%"/>
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Applied part</th>
-              <th>เกณฑ์ BF / CF</th>
-              <th>ค่าสูงสุดที่วัดได้ Max (µA)</th>
-              <th>ผล</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${[0, 1, 2].map(i => {
-              const info = blank ? { applicable: true, limit: null, reason: '' } : getApMapInfo(i);
-              const st = blank ? 'pending' : evalMapRow(i);
-              const limText = blank
-                ? '5000 / 50'
-                : (info.applicable ? info.limit.toLocaleString() : info.reason);
-              return `
-                <tr>
-                  <td class="lbl">AP ${i + 1} ${!blank && !s.noAp && s.aps[i].name ? `<span class="muted">(${esc(s.aps[i].name)})</span>` : ''}</td>
-                  <td class="center ${!blank && !info.applicable ? 'val-na' : 'muted'}">${limText}</td>
-                  <td class="center">${showVal(s.mapAp[i], !blank && !info.applicable)}</td>
-                  <td class="center">${pfBoxes(st, blank)}</td>
-                </tr>
-              `;
-            }).join('')}
-            <tr>
-              <td class="lbl">ระดับแรงดันทดสอบ</td>
-              <td colspan="3">
-                <div class="chk-list" style="gap:16px;">
-                  ${chk(!blank && s.mapLevel === '110% MAP [IEC 60601-1]', '110% MAP [IEC 60601-1]')}
-                  ${chk(!blank && s.mapLevel === '100% MAP [IEC 62353]', '100% MAP [IEC 62353]')}
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- 6 Summary -->
-        <div class="doc-sec" style="margin-top:4.5px;">
-          <span>6 &nbsp;สรุปผลการทดสอบ <span class="sec-en">Summary</span></span>
-        </div>
-        <table class="doc-table p2-table">
-          <colgroup>
-            <col style="width:22%"/><col style="width:52%"/><col style="width:26%"/>
-          </colgroup>
-          <tr>
-            <td class="lbl">ผลโดยรวม Overall</td>
-            <td>
-              <div class="chk-list" style="gap:16px;">
-                ${chk(!blank && s.overall === 'PASS', 'PASS (ผ่าน)')}
-                ${chk(!blank && s.overall === 'FAIL', 'FAIL (ไม่ผ่าน)')}
-              </div>
-            </td>
-            <td>${chk(!blank && s.tagDoNotUse, 'ติดป้าย / ห้ามใช้')}</td>
-          </tr>
-          <tr>
-            <td class="lbl" style="height:8.5mm;">หมายเหตุ Remarks</td>
-            <td colspan="2" style="vertical-align:top;padding-top:3px;">${!blank && s.remarks ? `<span class="val-fill">${esc(s.remarks)}</span>` : ''}</td>
-          </tr>
-        </table>
-
-        <div class="p2-sig-grid">
-          <div class="p2-sig-col">
-            <div class="p2-sig-line">${!blank && s.testedBy ? esc(s.testedBy) : ''}</div>
-            <div class="p2-sig-role">ผู้ทดสอบ &nbsp;Tested by</div>
-            <div class="p2-sig-date">วันที่ &nbsp;${blank ? '____ / ____ / ____' : formatDateTH(s.testedDate)}</div>
+        <!-- 5.1 Classification -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">5.1</span>
+              <span class="ecard-title">การจำแนกเครื่อง</span>
+              <span class="ecard-en">Classification</span>
+            </div>
+            <span class="ecard-en">IEC 60601-1 / IEC 62353</span>
           </div>
-          <div class="p2-sig-col">
-            <div class="p2-sig-line">${!blank && s.checkedBy ? esc(s.checkedBy) : ''}</div>
-            <div class="p2-sig-role">ผู้ตรวจสอบ &nbsp;Checked by</div>
-            <div class="p2-sig-date">วันที่ &nbsp;${blank ? '____ / ____ / ____' : formatDateTH(s.checkedDate)}</div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:18%"/><col style="width:36%"/><col style="width:24%"/><col style="width:22%"/>
+            </colgroup>
+            <tbody>
+              <tr>
+                <td class="c-lbl">ประเภทการป้องกัน</td>
+                <td colspan="2">
+                  <div class="m-chk-list">
+                    ${chk(!blank && s.protClass === 'Class I', 'Class I')}
+                    ${chk(!blank && s.protClass === 'Class II', 'Class II')}
+                    ${chk(!blank && s.protClass === 'IP', 'IP (แบตเตอรี่ภายใน)')}
+                  </div>
+                </td>
+                <td>${chk(!blank && s.noAp, 'ไม่มี Applied part')}</td>
+              </tr>
+              <tr>
+                <td class="c-lbl">การต่อไฟ Mains</td>
+                <td colspan="2">
+                  <div class="m-chk-list">
+                    ${chk(!blank && s.mainsType === 'DPS', 'DPS สายถอดได้')}
+                    ${chk(!blank && s.mainsType === 'NPS', 'NPS สายติดเครื่อง')}
+                    ${chk(!blank && s.mainsType === 'PIE', 'PIE ติดถาวร')}
+                  </div>
+                </td>
+                <td>${chk(!blank && s.useMso, 'ใช้ MSO / UPS')}</td>
+              </tr>
+              ${[0, 1, 2].map(i => `
+                <tr>
+                  <td class="c-lbl">Applied part ${i + 1}</td>
+                  <td>${!blank && !s.noAp && s.aps[i].name ? `<span class="c-fill">${esc(s.aps[i].name)}</span>` : ''}</td>
+                  <td>
+                    <div class="m-chk-list" style="gap:8px;">
+                      ${chk(!blank && !s.noAp && s.aps[i].type === 'B', 'B')}
+                      ${chk(!blank && !s.noAp && s.aps[i].type === 'BF', 'BF')}
+                      ${chk(!blank && !s.noAp && s.aps[i].type === 'CF', 'CF')}
+                    </div>
+                  </td>
+                  <td>${chk(!blank && !s.noAp && s.aps[i].defib, 'Defib-proof')}</td>
+                </tr>
+              `).join('')}
+              <tr style="background:#f8fafc;">
+                <td class="c-lbl">เครื่องทดสอบ Analyzer</td>
+                <td class="c-center"><strong>${esc(blank ? 'Fluke ESA712' : (s.analyzerName || 'Fluke ESA712'))}</strong></td>
+                <td><span class="c-muted">S/N:</span> ${!blank && s.analyzerSn ? `<span class="c-fill">${esc(s.analyzerSn)}</span>` : ''}</td>
+                <td><span class="c-muted">Cal. due:</span> ${!blank && s.analyzerDue ? `<span class="c-fill">${esc(s.analyzerDue)}</span>` : ''}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.2 Mains Voltage -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">5.2</span>
+              <span class="ecard-title">แรงดันไฟฟ้าแหล่งจ่าย</span>
+              <span class="ecard-en">Mains Voltage</span>
+            </div>
+            <span class="ecard-en">บันทึกค่า แล้วเลือกสถานะที่พบ</span>
           </div>
-          <div class="p2-sig-col">
-            <div class="p2-sig-line">${!blank && s.approvedBy ? esc(s.approvedBy) : ''}</div>
-            <div class="p2-sig-role">ผู้อนุมัติ &nbsp;Approved by</div>
-            <div class="p2-sig-date">วันที่ &nbsp;${blank ? '____ / ____ / ____' : formatDateTH(s.approvedDate)}</div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:27%"/><col style="width:19%"/><col style="width:18%"/><col style="width:18%"/><col style="width:18%"/>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>จุดวัด Test point</th>
+                <th>ค่าที่วัด (Vac)</th>
+                <th>ถ้า Normal</th>
+                <th>ถ้า Reversed</th>
+                <th>ถ้า No Ground</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-lbl">Line (Live) to Neutral</td>
+                <td class="c-center">${showVal(s.vLN, false)}</td>
+                <td class="c-center c-muted">≈ 230 Vac</td>
+                <td class="c-center c-muted">≈ 230 Vac</td>
+                <td class="c-center c-muted">≈ 230 Vac</td>
+              </tr>
+              <tr>
+                <td class="c-lbl">Line (Live) to Earth</td>
+                <td class="c-center">${showVal(s.vLE, false)}</td>
+                <td class="c-center c-muted">≈ 230 Vac</td>
+                <td class="c-center c-muted">≈ 0 Vac</td>
+                <td class="c-center c-muted">≠ 0 / 230 Vac</td>
+              </tr>
+              <tr>
+                <td class="c-lbl">Neutral to Earth</td>
+                <td class="c-center">${showVal(s.vNE, false)}</td>
+                <td class="c-center c-muted">≈ 0 Vac</td>
+                <td class="c-center c-muted">≈ 230 Vac</td>
+                <td class="c-center c-muted">≠ 0 / 230 Vac</td>
+              </tr>
+              <tr style="background:#f8fafc;">
+                <td class="c-lbl">สถานะที่พบ</td>
+                <td colspan="4">
+                  <div class="m-chk-list" style="gap:18px;">
+                    ${chk(!blank && s.mainsStatus === 'Normal Mains', 'Normal Mains')}
+                    ${chk(!blank && s.mainsStatus === 'Reversed Mains', 'Reversed Mains')}
+                    ${chk(!blank && s.mainsStatus === 'No Ground', 'No Ground')}
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.3 Power / Current -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">5.3</span>
+              <span class="ecard-title">กำลังไฟ/กระแสที่ใช้</span>
+              <span class="ecard-en">Power / Current</span>
+            </div>
+            <span class="ecard-en">เกณฑ์ ≤ 110% ของพิกัด</span>
+          </div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:22%"/><col style="width:19%"/><col style="width:19%"/><col style="width:19%"/><col style="width:21%"/>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>รายการ</th>
+                <th>พิกัดป้ายเครื่อง</th>
+                <th>เกณฑ์ (+10%)</th>
+                <th>ค่าที่วัดได้</th>
+                <th>ผล</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-lbl">กระแสไฟฟ้า (A)</td>
+                <td class="c-center">${showVal(s.ratedA, false)}</td>
+                <td class="c-center">${!blank && r53.limit !== null ? `<span class="c-fill">≤ ${r53.limit} A</span>` : '<span class="c-muted">≤ 110%</span>'}</td>
+                <td class="c-center">${showVal(s.measA, false)}</td>
+                <td class="c-center">${pfBoxes(r53.status, blank)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.4 Protective Earth -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">5.4</span>
+              <span class="ecard-title">ความต้านทานสายดิน</span>
+              <span class="ecard-en">Protective Earth – Class I</span>
+            </div>
+            <span class="ecard-en">IEC 60601-1 cl. 8.6.4</span>
+          </div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:19%"/><col style="width:23%"/><col style="width:15%"/><col style="width:22%"/><col style="width:21%"/>
+            </colgroup>
+            <tbody>
+              <tr>
+                <td class="c-lbl">เกณฑ์ที่ใช้ Limit</td>
+                <td colspan="4">
+                  <div class="m-chk-list" style="gap:11px;">
+                    ${chk(!blank && !noEarth && s.peLimit === '0.1', '0.1 Ω สายไฟถอดได้')}
+                    ${chk(!blank && !noEarth && s.peLimit === '0.2', '0.2 Ω ตัวเครื่อง')}
+                    ${chk(!blank && !noEarth && s.peLimit === '0.4', '0.4 Ω เครื่อง+MSO')}
+                    ${chk(!blank && (noEarth || s.peLimit === 'NA'), 'N/A Class II')}
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="c-lbl">ค่าที่วัดได้ (Ω)</td>
+                <td class="c-center">${showVal(s.peMeas, noEarth || s.peLimit === 'NA')}</td>
+                <td class="c-lbl c-center">กระแสทดสอบ</td>
+                <td class="c-center">
+                  <div class="m-chk-list" style="justify-content:center;gap:9px;">
+                    ${chk(!blank && !noEarth && s.peCurrent === '25 A', '25 A')}
+                    ${chk(!blank && !noEarth && s.peCurrent === '>200 mA', '>200 mA')}
+                  </div>
+                </td>
+                <td class="c-center">${pfBoxes(r54.status, blank)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.5 Insulation -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">5.5</span>
+              <span class="ecard-title">ความต้านทานฉนวน</span>
+              <span class="ecard-en">Insulation (ถ้ากำหนด)</span>
+            </div>
+            <span class="ecard-en">Mains–AP: Class I,B ≥2 • II,B ≥7 • F ≥70</span>
+          </div>
+          <div class="p2-strip">
+            <span class="p2-strip-lbl">แรงดันทดสอบ</span>
+            <div class="m-chk-list" style="gap:16px;">
+              ${chk(!blank && s.insVoltage === '250 VDC', '250 VDC')}
+              ${chk(!blank && s.insVoltage === '500 VDC', '500 VDC')}
+              ${chk(!blank && s.insVoltage === 'NA', 'ไม่ได้ทดสอบ (N/A)')}
+            </div>
+          </div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:30%"/><col style="width:23%"/><col style="width:26%"/><col style="width:21%"/>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>จุดวัด Test point</th>
+                <th>ค่าที่วัด (MΩ)</th>
+                <th>เกณฑ์ Limit (≥)</th>
+                <th>ผล</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-lbl">Mains – PE</td>
+                <td class="c-center">${showVal(s.insMainsPE, insNaAll || noEarth)}</td>
+                <td class="c-center c-muted">2 MΩ</td>
+                <td class="c-center">${pfBoxes(evalInsRow(s.insMainsPE, 2, insNaAll || noEarth), blank)}</td>
+              </tr>
+              <tr>
+                <td class="c-lbl">Mains – Enclosure (NE)</td>
+                <td class="c-center">${showVal(s.insMainsNE, insNaAll)}</td>
+                <td class="c-center c-muted">7 MΩ</td>
+                <td class="c-center">${pfBoxes(evalInsRow(s.insMainsNE, 7, insNaAll), blank)}</td>
+              </tr>
+              <tr>
+                <td class="c-lbl">Applied part – PE</td>
+                <td class="c-center">${showVal(s.insApPE, insNaAll || s.noAp || noEarth)}</td>
+                <td class="c-center c-muted">70 MΩ</td>
+                <td class="c-center">${pfBoxes(evalInsRow(s.insApPE, 70, insNaAll || s.noAp || noEarth), blank)}</td>
+              </tr>
+              <tr>
+                <td class="c-lbl">Applied part – Enclosure</td>
+                <td class="c-center">${showVal(s.insApNE, insNaAll || s.noAp)}</td>
+                <td class="c-center c-muted">70 MΩ</td>
+                <td class="c-center">${pfBoxes(evalInsRow(s.insApNE, 70, insNaAll || s.noAp), blank)}</td>
+              </tr>
+              <tr>
+                <td class="c-lbl">Mains – Applied part</td>
+                <td class="c-center">${showVal(s.insMainsAp, insNaAll || s.noAp)}</td>
+                <td class="c-center">
+                  <div class="m-chk-list" style="justify-content:center;gap:9px;">
+                    ${chk(!blank && !insNaAll && !s.noAp && apInsLim === '2', '2')}
+                    ${chk(!blank && !insNaAll && !s.noAp && apInsLim === '7', '7')}
+                    ${chk(!blank && !insNaAll && !s.noAp && apInsLim === '70', '70')}
+                  </div>
+                </td>
+                <td class="c-center">${pfBoxes(evalInsRow(s.insMainsAp, apInsLim, insNaAll || s.noAp), blank)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.6 Leakage Current -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">5.6</span>
+              <span class="ecard-title">กระแสไฟรั่ว</span>
+              <span class="ecard-en" style="text-transform:none;">Leakage Current (µA) – บันทึกเฉพาะค่าสูงสุด</span>
+            </div>
+            <span class="ecard-en">IEC 60601-1 cl. 8.7</span>
+          </div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:18%"/><col style="width:11%"/>
+              <col style="width:11%"/><col style="width:11%"/>
+              <col style="width:14%"/><col style="width:14%"/>
+              <col style="width:21%"/>
+            </colgroup>
+            <thead>
+              <tr>
+                <th colspan="2" rowspan="2">รายการวัด Measurement</th>
+                <th colspan="2">เกณฑ์ Limit</th>
+                <th colspan="2">ค่าสูงสุดที่วัดได้ Max</th>
+                <th rowspan="2">ผล</th>
+              </tr>
+              <tr>
+                <th>NC</th><th>SFC</th><th>NC</th><th>SFC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="2" class="c-lbl">Earth leakage (ลงดิน)</td>
+                <td class="c-center c-muted">5,000</td>
+                <td class="c-center c-muted">10,000</td>
+                <td class="c-center">${showVal(s.lkEarthNC, noEarth)}</td>
+                <td class="c-center">${showVal(s.lkEarthSFC, noEarth)}</td>
+                <td class="c-center">${pfBoxes(evalLeakPair(s.lkEarthNC, s.lkEarthSFC, 5000, 10000, noEarth), blank)}</td>
+              </tr>
+              <tr>
+                <td colspan="2" class="c-lbl">Touch (Enclosure)</td>
+                <td class="c-center c-muted">100</td>
+                <td class="c-center c-muted">500</td>
+                <td class="c-center">${showVal(s.lkTouchNC, false)}</td>
+                <td class="c-center">${showVal(s.lkTouchSFC, false)}</td>
+                <td class="c-center">${pfBoxes(evalLeakPair(s.lkTouchNC, s.lkTouchSFC, 100, 500, false), blank)}</td>
+              </tr>
+              ${[0, 1, 2].map(i => {
+                const ap = s.aps[i];
+                const lim = blank ? null : getApLeakLimits(ap);
+                const isRowNa = !blank && !lim;
+                const st = blank ? 'pending' : (lim ? evalLeakPair(s.lkAp[i].nc, s.lkAp[i].sfc, lim.nc, lim.sfc, false) : 'na');
+                return `
+                  <tr>
+                    ${i === 0 ? `<td rowspan="3" class="c-lbl c-center">Patient<br/>leakage</td>` : ''}
+                    <td class="c-center c-lbl">AP ${i + 1}</td>
+                    <td class="c-center c-muted">${blank ? '100 / 10' : (lim ? lim.nc : '—')}</td>
+                    <td class="c-center c-muted">${blank ? '500 / 50' : (lim ? lim.sfc : '—')}</td>
+                    <td class="c-center">${showVal(s.lkAp[i].nc, isRowNa)}</td>
+                    <td class="c-center">${showVal(s.lkAp[i].sfc, isRowNa)}</td>
+                    <td class="c-center">${pfBoxes(st, blank)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+          <div class="p2-note-bar">
+            ทดสอบครบทุกเงื่อนไข (Normal/Reverse × ปกติ, ตัด Neutral, ตัดสายดิน) บันทึกเฉพาะค่าสูงสุด • NC = เงื่อนไขปกติ • SFC = ตัด Neutral/สายดิน • เกณฑ์ Patient leakage = B,BF / CF (ใช้ชนิดจาก 5.1)
+          </div>
+        </div>
+
+        <!-- 5.7 MAP -->
+        <div class="ecard">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">5.7</span>
+              <span class="ecard-title">Mains on Applied Part (MAP) – F-type</span>
+              <span class="ecard-en">(บันทึกเฉพาะค่าสูงสุด)</span>
+            </div>
+            <span class="ecard-en">IEC 60601-1 cl. 8.7.4.7</span>
+          </div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:27%"/><col style="width:20%"/><col style="width:32%"/><col style="width:21%"/>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Applied part</th>
+                <th>เกณฑ์ BF / CF</th>
+                <th>ค่าสูงสุดที่วัดได้ Max (µA)</th>
+                <th>ผล</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${[0, 1, 2].map(i => {
+                const info = blank ? { applicable: true, limit: null, reason: '' } : getApMapInfo(i);
+                const st = blank ? 'pending' : evalMapRow(i);
+                const limText = blank
+                  ? '5000 / 50'
+                  : (info.applicable ? info.limit.toLocaleString() : info.reason);
+                return `
+                  <tr>
+                    <td class="c-lbl">AP ${i + 1} ${!blank && !s.noAp && s.aps[i].name ? `<span class="c-muted">(${esc(s.aps[i].name)})</span>` : ''}</td>
+                    <td class="c-center ${!blank && !info.applicable ? 'c-na' : 'c-muted'}">${limText}</td>
+                    <td class="c-center">${showVal(s.mapAp[i], !blank && !info.applicable)}</td>
+                    <td class="c-center">${pfBoxes(st, blank)}</td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr style="background:#f8fafc;">
+                <td class="c-lbl">ระดับแรงดันทดสอบ</td>
+                <td colspan="3">
+                  <div class="m-chk-list" style="gap:18px;">
+                    ${chk(!blank && s.mapLevel === '110% MAP [IEC 60601-1]', '110% MAP [IEC 60601-1]')}
+                    ${chk(!blank && s.mapLevel === '100% MAP [IEC 62353]', '100% MAP [IEC 62353]')}
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 06 Summary -->
+        <div class="ecard" style="margin-bottom:4.5px;">
+          <div class="ecard-head">
+            <div class="ecard-head-left">
+              <span class="ecard-pill">06</span>
+              <span class="ecard-title">สรุปผลการทดสอบ</span>
+            </div>
+            <span class="ecard-en">Summary &amp; Verdict</span>
+          </div>
+          <table class="etable p2-tbl">
+            <colgroup>
+              <col style="width:20%"/><col style="width:54%"/><col style="width:26%"/>
+            </colgroup>
+            <tbody>
+              <tr>
+                <td class="c-lbl">ผลโดยรวม Overall</td>
+                <td>
+                  <div class="m-chk-list" style="gap:18px;">
+                    ${chk(!blank && s.overall === 'PASS', 'PASS (ผ่าน)')}
+                    ${chk(!blank && s.overall === 'FAIL', 'FAIL (ไม่ผ่าน)')}
+                  </div>
+                </td>
+                <td>${chk(!blank && s.tagDoNotUse, 'ติดป้าย / ห้ามใช้')}</td>
+              </tr>
+              <tr>
+                <td class="c-lbl" style="height:7mm;">หมายเหตุ Remarks</td>
+                <td colspan="2" style="vertical-align:top;padding-top:2.5px;">${!blank && s.remarks ? `<span class="c-fill">${esc(s.remarks)}</span>` : ''}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3 Executive Signature Cards -->
+        <div class="sig-row">
+          <div class="sig-card">
+            <div class="sig-card-top">Tested By</div>
+            <div class="sig-line">${!blank && s.testedBy ? esc(s.testedBy) : ''}</div>
+            <div class="sig-role">ผู้ทดสอบ</div>
+            <div class="sig-date">วันที่ &nbsp;${blank ? '____ / ____ / ____' : formatDateTH(s.testedDate)}</div>
+          </div>
+          <div class="sig-card">
+            <div class="sig-card-top">Checked By</div>
+            <div class="sig-line">${!blank && s.checkedBy ? esc(s.checkedBy) : ''}</div>
+            <div class="sig-role">ผู้ตรวจสอบ</div>
+            <div class="sig-date">วันที่ &nbsp;${blank ? '____ / ____ / ____' : formatDateTH(s.checkedDate)}</div>
+          </div>
+          <div class="sig-card">
+            <div class="sig-card-top">Approved By</div>
+            <div class="sig-line">${!blank && s.approvedBy ? esc(s.approvedBy) : ''}</div>
+            <div class="sig-role">ผู้อนุมัติ</div>
+            <div class="sig-date">วันที่ &nbsp;${blank ? '____ / ____ / ____' : formatDateTH(s.approvedDate)}</div>
           </div>
         </div>
 
         <div class="doc-footer">
-          <span>อ้างอิง IEC 60601-1 / IEC 62353</span>
-          <span>2 / 2</span>
+          <span>อ้างอิงมาตรฐาน <strong>IEC 60601-1 / IEC 62353</strong> &nbsp;•&nbsp; Beworld Medical</span>
+          <span>หน้า <strong>2 / 2</strong></span>
         </div>
       `;
     }
 
+    function applyThemeClasses() {
+      const p1 = document.getElementById('sheet-p1');
+      const p2 = document.getElementById('sheet-p2');
+      p1.classList.toggle('theme-minimal', docTheme === 'minimal');
+      p2.classList.toggle('theme-minimal', docTheme === 'minimal');
+    }
+
     function renderPrintSheets(isBlankMode) {
+      applyThemeClasses();
       document.getElementById('sheet-p1').innerHTML = buildPage1Html();
       document.getElementById('sheet-p2').innerHTML = buildPage2Html(isBlankMode);
     }
@@ -2987,14 +3091,14 @@
     function renderPreviewModal() {
       const container = document.getElementById('previewContainer');
       const stage = document.getElementById('previewStage');
+      const themeCls = docTheme === 'minimal' ? 'theme-minimal' : '';
       let html = '';
-      if (activePreviewTab === 'p1') html = `<section class="a4-sheet">${buildPage1Html()}</section>`;
-      else if (activePreviewTab === 'p2-filled') html = `<section class="a4-sheet sheet-p2">${buildPage2Html(false)}</section>`;
-      else html = `<section class="a4-sheet sheet-p2">${buildPage2Html(true)}</section>`;
+      if (activePreviewTab === 'p1') html = `<section class="a4-sheet ${themeCls}">${buildPage1Html()}</section>`;
+      else if (activePreviewTab === 'p2-filled') html = `<section class="a4-sheet sheet-p2 ${themeCls}">${buildPage2Html(false)}</section>`;
+      else html = `<section class="a4-sheet sheet-p2 ${themeCls}">${buildPage2Html(true)}</section>`;
 
       container.innerHTML = html;
 
-      // Fit A4 width (794px) smoothly to viewport width on mobile
       const availW = Math.max(300, stage.clientWidth - 20);
       const scale = Math.min(1, availW / 794);
       container.style.transform = `scale(${scale})`;
@@ -3033,10 +3137,19 @@
       modal.setAttribute('aria-hidden', 'true');
     });
 
-    document.querySelectorAll('.modal-tab').forEach(tab => {
+    document.querySelectorAll('[data-ptab]').forEach(tab => {
       tab.addEventListener('click', () => {
         activePreviewTab = tab.dataset.ptab;
-        document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('[data-ptab]').forEach(t => t.classList.toggle('active', t === tab));
+        renderPreviewModal();
+      });
+    });
+
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        docTheme = btn.dataset.theme;
+        document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b === btn));
+        applyThemeClasses();
         renderPreviewModal();
       });
     });
@@ -3047,7 +3160,6 @@
       }
     });
 
-    // Synchronous Print Triggers for iOS Safari AirPrint reliability
     document.getElementById('btnPrintBlank').addEventListener('click', () => {
       document.body.dataset.printMode = 'blank-both';
       renderPrintSheets(true);
@@ -3060,8 +3172,8 @@
       window.print();
     });
 
-    // URL query param support for automated headless PDF generation (?print=blank)
     const params = new URLSearchParams(window.location.search);
+    if (params.get('theme') === 'minimal') docTheme = 'minimal';
     if (params.get('print') === 'blank') {
       document.body.dataset.printMode = 'blank-both';
       renderPrintSheets(true);
